@@ -36,9 +36,9 @@ def docs_hit(expected, doc_ids):
 
 
 def text_of(item):
-    t = item.get("current_work") or item.get("input") or item.get("query") or item.get("text") or ""
-    p = common.LIVE / str(t)
-    return p.read_text(encoding="utf-8") if t.endswith(".txt") and p.exists() else t
+    if item.get("current_work_file"):
+        return (ROOT / "data" / "novatech" / item["current_work_file"]).read_text(encoding="utf-8")
+    return item["current_work_text"]
 
 
 def main():
@@ -77,7 +77,10 @@ def main():
             continue
         res = discovery.discover(text_of(it))
         ids = [c["unit"]["source"]["doc_id"] for c in res["cards"]]
-        ok = docs_hit(it.get("expected_docs", []), ids)
+        if it.get("expected_top_doc"):
+            ok = bool(ids) and prefix(ids[0]) == it["expected_top_doc"]
+        else:
+            ok = docs_hit(it.get("expected_docs", []), ids)
         found += 1 if ok else 0
         print(f"discovery: {'FOUND' if ok else 'MISSED'} -> {ids}")
     if dis:
