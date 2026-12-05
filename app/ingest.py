@@ -10,7 +10,7 @@ import sys
 import alerts as alerts_mod
 import conflicts
 import extract
-from common import ALERTS, CONFLICTS, CORPUS, INSIGHTS, load_json, load_units, save_json, save_units
+from common import AIError, ALERTS, CONFLICTS, CORPUS, INSIGHTS, load_json, load_units, save_json, save_units
 
 
 def ingest_file(path):
@@ -20,6 +20,8 @@ def ingest_file(path):
     if any(u["source"].get("sha") == sha for u in units):
         return {"status": "duplicate", "new_units": [], "links": [], "alerts": []}
     recs = extract.build_records(doc, extract.extract_units(doc))
+    if not recs:
+        raise AIError("No facts were extracted, so nothing was saved. Check the black window, wait, and try again.")
     taken = {u["id"] for u in units}
     for r in recs:  # keep ids unique even if two files share a number prefix
         while r["id"] in taken:
@@ -58,7 +60,7 @@ if __name__ == "__main__":
     llm.check_key()
     if "--build" in sys.argv:
         links = conflicts.scan_all()
-        print(f"Conflict scan: {len(links)} links")
+        print(f"Conflict scan: {len(links)} new links")
         data = alerts_mod.refresh_insights()
         print(f"Insights: {len(data['recurring'])} recurring problems, {len(data['overdue'])} overdue actions")
     elif "--file" in sys.argv:

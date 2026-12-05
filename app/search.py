@@ -28,7 +28,8 @@ SELECT_SYS = ("You help search a company knowledge base. Given a question and a 
               "dates (old and new). Return an empty list if nothing is relevant.")
 ANSWER_SYS = ("Answer ONLY from the provided knowledge units. Cite each claim with the unit id in square "
               "brackets, e.g. [ku_03_01]. If the units do not contain the answer, set found=false and say "
-              "'I couldn't find this in the knowledge base.' Never use outside knowledge. If a unit is marked "
+              "'I couldn't find this in the knowledge base.' Never use outside knowledge. Set found=false only when no unit "
+              "contains anything that answers the question. If a unit is marked "
               "SUPERSEDED, treat it as the older value and state the newer one as current. For decisions, "
               "include the reasons, the rejected alternatives and who decided, when stated. Be concise. "
               "used_ids lists the unit ids you cited.")
@@ -39,6 +40,29 @@ NOT_FOUND = "I couldn't find this in the knowledge base."
 def _log(q, sources, found):
     append_jsonl(QLOG, {"time": datetime.now().isoformat(timespec="seconds"), "question": q,
                         "found": found, "doc_ids": sorted({u["source"]["doc_id"] for u in sources})})
+
+
+STOP = set("the a an and or of to in on for is are was were did do does why what who how when which "
+           "with it that this be by from has have any".split())
+
+
+def _words(text):
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 1 and w not in STOP}
+
+
+def keyword_hits(q, units, k=6):
+    """Plain word overlap, so a weak model cannot make the search come back empty."""
+    qw = _words(q)
+    scored = []
+    for u in units:
+        text = " ".join([u["title"], u["summary"], u.get("project", ""), u.get("rationale") or "",
+                         " ".join(u.get("alternatives_rejected") or []),
+                         "alternatives rejected" if u.get("alternatives_rejected") else ""])
+        n = len(qw & _words(text))
+        if n >= 2:
+            scored.append((n, u["id"]))
+    scored.sort(key=lambda x: -x[0])
+    return [i for _, i in scored[:k]]
 
 
 def ask(question, history=None, top=8):
@@ -56,7 +80,11 @@ def ask(question, history=None, top=8):
     miss["standalone_question"] = q
     catalog = "\n".join(unit_line(u) for u in units)
     sel = call("fast", SELECT_SYS, SELECT_TOOL, f"Question: {q}\n\nUNITS:\n{catalog}")
-    ids = [i for i in sel.get("ids", []) if i in by_id][:top]
+    picked = [i for i in sel.get("ids", []) if i in by_id][:top]
+    added = [i for i in keyword_hits(q, units) if i not in picked]
+    ids = picked + added
+    debug = {"question_used": q, "ai_picked": picked, "keyword_added": added}
+    miss["debug"] = debug
     if not ids:
         _log(q, [], False)
         return miss
@@ -82,7 +110,7 @@ def ask(question, history=None, top=8):
             order.append(i)
     sources = [by_id[i] for i in order]
     _log(q, sources, True)
-    return {"answer": answer, "sources": sources, "found": True, "standalone_question": q}
+    return {"answer": answer, "sources": sources, "found": True, "standalone_question": q, "debug": debug}
 
 
 if __name__ == "__main__":

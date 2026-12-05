@@ -38,13 +38,13 @@ JUDGE_SYS = ("You verify whether past knowledge truly helps with a current probl
 TYPE_BONUS = {"solution": 0.15, "lesson": 0.15, "decision": 0.10, "problem": 0.05}
 
 
-def discover(current_text, current_project=None, threshold=0.6, top=3):
+def discover(current_text, current_project=None, threshold=0.6, top=5):
     units = load_units()
     sig = call("fast", SIG_SYS, SIG_TOOL, current_text)
     proj = (current_project or sig.get("current_project") or "").strip().lower()
     pool = [u for u in units if not (proj and u.get("project", "").lower() == proj)]
     by_id = {u["id"]: u for u in pool}
-    result = {"cards": [], "ruled_out": [], "signature": sig, "excluded_project": proj}
+    result = {"cards": [], "more": [], "ruled_out": [], "signature": sig, "excluded_project": proj}
     if not by_id:
         return result
     sig_text = (f"Symptoms: {sig.get('symptoms', '')}\nTechnology: {', '.join(sig.get('technology', []))}\n"
@@ -62,6 +62,13 @@ def discover(current_text, current_project=None, threshold=0.6, top=3):
     ranked = sorted(pre, key=pre.get, reverse=True)[:6]
     if not ranked:
         return result
+    # a matched problem often has its fix and lesson in the same document: always verify those too
+    docs = {by_id[i]["source"]["doc_id"] for i in ranked[:3]}
+    for u in pool:
+        if u["id"] not in ranked and u["type"] in ("solution", "lesson") and u["source"]["doc_id"] in docs:
+            ranked.append(u["id"])
+            pre.setdefault(u["id"], 0.5)
+    ranked = ranked[:10]
     evidence = "\n\n".join(unit_full(by_id[i]) for i in ranked)
     verdicts = call("smart", JUDGE_SYS, JUDGE_TOOL,
                     f"CURRENT WORK:\n{current_text}\n\nSIGNATURE:\n{sig_text}\n\nCANDIDATE UNITS:\n{evidence}"
@@ -76,12 +83,11 @@ def discover(current_text, current_project=None, threshold=0.6, top=3):
         scored.append({"unit": u, "score": round(final, 2), "judge_score": judge,
                        "why": v.get("why", ""), "relevant": bool(v.get("relevant")) and judge >= threshold})
     scored.sort(key=lambda x: -x["score"])
-    per_doc = {}
     for s in scored:
-        d = s["unit"]["source"]["doc_id"]
-        if s["relevant"] and len(result["cards"]) < top and per_doc.get(d, 0) < 2:
-            per_doc[d] = per_doc.get(d, 0) + 1
+        if not s["relevant"]:
+            result["ruled_out"].append(s)
+        elif len(result["cards"]) < top:
             result["cards"].append(s)
         else:
-            result["ruled_out"].append(s)
+            result["more"].append(s)
     return result

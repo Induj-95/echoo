@@ -1,4 +1,6 @@
 """Echo - check that the AI connection works.  Run: python app/diagnose.py"""
+import os
+os.environ["ECHO_CACHE"] = "0"  # always test the real connection
 import time
 import llm
 

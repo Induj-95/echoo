@@ -76,13 +76,17 @@ with tab_ask:
                 st.caption(f"Confidence: {len(turn['sources'])} supporting source(s), all quotes verified")
             for n, u in enumerate(turn["sources"], 1):
                 show_unit(u, f"[{n}] {u['title']} - {u['source']['filename']}")
+            if turn.get("debug"):
+                with st.expander("How Echo searched (debug)"):
+                    st.json(turn["debug"])
     q = st.chat_input("Ask anything about your organization")
     if q:
         hist = [{"question": t["question"], "answer": t["answer"]} for t in st.session_state.chat]
         with st.spinner("Searching memory..."):
             r = safe(search.ask, q, hist)
         if r:
-            st.session_state.chat.append({"question": q, "answer": r["answer"], "sources": r["sources"]})
+            st.session_state.chat.append({"question": q, "answer": r["answer"], "sources": r["sources"],
+                                          "debug": r.get("debug")})
             st.rerun()
     if st.session_state.chat and st.button("Clear chat"):
         st.session_state.chat = []
@@ -149,6 +153,10 @@ with tab_ins:
                 if col.button(label, key=f"fb_{label}_{i}_{u['id']}"):
                     common.append_jsonl(common.FEEDBACK, {"unit_id": u["id"], "verdict": label.lower()})
                     st.toast("Thanks, feedback saved")
+        if disc.get("more"):
+            with st.expander("Also relevant"):
+                for c in disc["more"]:
+                    st.write(f"**{c['unit']['title']}** ({c['unit']['source']['filename']}): {c['why']}")
         if disc["ruled_out"]:
             with st.expander("Looked at, but ruled out by verification"):
                 for c in disc["ruled_out"]:

@@ -4,10 +4,13 @@ Compares each new unit with similar OLDER units: same | updates | contradicts | 
 Old units are never deleted; they get superseded_by so history is preserved.
 CLI: python app/conflicts.py --scan   (compare all units in date order; run once after extraction)
 """
+import hashlib
 import re
 from datetime import datetime
 
-from common import CONFLICTS, call, load_json, load_units, save_json, save_units
+from common import CONFLICTS, PROC, call, load_json, load_units, save_json, save_units
+
+PROGRESS = PROC / "scan_progress.json"
 
 PAIR_TOOL = {"name": "classify_pairs", "description": "Relation of each new unit to old units.",
              "input_schema": {"type": "object", "properties": {"results": {"type": "array", "items": {
@@ -18,7 +21,7 @@ PAIR_TOOL = {"name": "classify_pairs", "description": "Relation of each new unit
                  "required": ["results"]}}
 PAIR_SYS = ("For each NEW unit and each OLD unit listed under it, decide: same (duplicate fact), updates (new "
             "replaces old value such as a changed date, budget or status), contradicts (they cannot both be "
-            "true and it is not a simple update), extends (adds detail, old stays valid) or unrelated. Judge "
+            "true and it is not a simple update), extends (adds detail, old stays valid) or unrelated. Leave out unrelated pairs. Judge "
             "only from the text. Give a one-sentence reason naming the old and new values.")
 
 
@@ -27,7 +30,7 @@ def _tok(u):
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 2}
 
 
-def similar(new, units, k=3, min_sim=0.12):
+def similar(new, units, k=5, min_sim=0.12):
     nt, scored = _tok(new), []
     for o in units:
         if o["id"] == new["id"] or o["source"]["doc_id"] == new["source"]["doc_id"]:
@@ -56,7 +59,7 @@ def detect(new_units, all_units):
             valid |= {(n["id"], o["id"]) for o in olds}
     if not groups:
         return []
-    out = call("fast", PAIR_SYS, PAIR_TOOL, "\n\n".join(groups), max_tokens=4000).get("results", [])
+    out = call("fast", PAIR_SYS, PAIR_TOOL, "\n\n".join(groups), max_tokens=8000).get("results", [])
     links = []
     for r in out:
         key = (r.get("new_id"), r.get("old_id"))
@@ -79,18 +82,38 @@ def store_links(links):
     save_json(CONFLICTS, existing)
 
 
-def scan_all(batch=8):
+def _sig(u):
+    return hashlib.sha256(f"{u['id']}|{u['title']}|{u['summary']}".encode("utf-8")).hexdigest()[:16]
+
+
+def scan_all(batch=6, restart=False):
+    """Compare all units in date order. Progress is saved after every batch, so a rerun only does what is left."""
     units = load_units(False)
     ordered = sorted([u for u in units if u.get("quote_verified")], key=lambda u: (u.get("date") or "", u["id"]))
-    links = []
-    for i in range(0, len(ordered), batch):
+    done = set() if restart else set(load_json(PROGRESS, []))
+    todo = [u for u in ordered if _sig(u) not in done]
+    print(f"   {len(ordered) - len(todo)} units already compared, {len(todo)} to go")
+    links, failed = [], 0
+    for i in range(0, len(todo), batch):
+        part = todo[i:i + batch]
         try:
-            links += detect(ordered[i:i + batch], units)
-            print(f"   compared {min(i + batch, len(ordered))}/{len(ordered)} units")
-        except Exception as e:  # keep going; report the batch that failed
-            print(f"   BATCH {i // batch + 1} FAILED (rerun later): {str(e)[:120]}")
-    save_units(units)
-    store_links(links)
+            found = detect(part, units)
+        except Exception as e:  # stop on repeated failure instead of burning quota
+            failed += 1
+            print(f"   BATCH FAILED: {str(e)[:120]}")
+            if failed >= 2:
+                print("   Two batches failed in a row. Stopping; run the same command later to continue.")
+                break
+            continue
+        failed = 0
+        links += found
+        save_units(units)
+        store_links(found)
+        done |= {_sig(u) for u in part}
+        save_json(PROGRESS, sorted(done))
+        print(f"   saved batch: {min(i + batch, len(todo))}/{len(todo)}, {len(found)} links")
+    left = sum(1 for u in ordered if _sig(u) not in done)
+    print("   COMPLETE: every unit was compared." if not left else f"   INCOMPLETE: {left} units still to compare.")
     return links
 
 
@@ -99,7 +122,8 @@ if __name__ == "__main__":
     import llm
     if "--scan" in sys.argv:
         llm.check_key()
-        found = scan_all()
-        print(f"Found {len(found)} links. Saved to {CONFLICTS}")
+        found = scan_all(restart="--restart" in sys.argv)
+        total = len(load_json(CONFLICTS, []))
+        print(f"Found {len(found)} new links, {total} in total. Saved to {CONFLICTS}")
     else:
         print("Use: python app/conflicts.py --scan")

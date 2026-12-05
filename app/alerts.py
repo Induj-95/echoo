@@ -89,9 +89,11 @@ def overdue(units):
 
 def refresh_insights():
     units = load_units()
-    data = {"recurring": recurring(units), "overdue": overdue(units),
-            "built": datetime.now().isoformat(timespec="seconds")}
-    save_json(INSIGHTS, data)
+    data = load_insights()
+    for key, fn in (("recurring", recurring), ("overdue", overdue)):
+        data[key] = fn(units)  # an AI failure raises here; earlier results stay saved
+        data["built"] = datetime.now().isoformat(timespec="seconds")
+        save_json(INSIGHTS, data)
     return data
 
 

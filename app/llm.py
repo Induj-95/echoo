@@ -9,11 +9,13 @@ Choose the provider with the environment variable ECHO_PROVIDER:
 
 Optional overrides: ECHO_MODEL (stronger model), ECHO_FAST_MODEL (cheaper model for search selection).
 """
+import hashlib
 import json
 import os
 import re
 import sys
 import time
+from pathlib import Path
 
 PROVIDER = os.getenv("ECHO_PROVIDER", "anthropic").lower()
 
@@ -118,7 +120,29 @@ def _call_once(role, system, tool, user_text, max_tokens, force_tool):
     return _json_from_text(msg.content or "")
 
 
+CACHE = Path(__file__).resolve().parent.parent / "data" / "processed" / "ai_cache.json"
+
+
 def call_tool(role, system, tool, user_text, max_tokens=4000, retries=5):
+    """Same question as before -> saved reply (no quota used). Set ECHO_CACHE=0 to always ask the AI."""
+    if os.getenv("ECHO_CACHE", "1") == "0":
+        return _ask(role, system, tool, user_text, max_tokens, retries)
+    key = hashlib.sha256(json.dumps([PROVIDER, model_for(role), system, tool, user_text]).encode()).hexdigest()
+    try:
+        cache = json.loads(CACHE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    if key in cache:
+        return cache[key]
+    out = _ask(role, system, tool, user_text, max_tokens, retries)
+    if out:
+        cache[key] = out
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def _ask(role, system, tool, user_text, max_tokens, retries):
     """Ask the AI and get back a Python dict that matches the tool's schema (or None)."""
     force_tool = True
     for attempt in range(retries):
