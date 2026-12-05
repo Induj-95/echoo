@@ -1,0 +1,37 @@
+{
+  "note": "Test set for Echo. Docs are referred to by the number at the start of the filename.",
+  "answerable": [
+    {"id": "Q1",  "question": "What caused the April 2026 API timeouts in Atlas?", "expected_docs": ["01"], "key_facts": ["connection pool exhaustion"]},
+    {"id": "Q2",  "question": "How was the Atlas timeout problem fixed?", "expected_docs": ["01"], "key_facts": ["PgBouncer", "pool size", "statement timeout", "read replica"]},
+    {"id": "Q3",  "question": "How long did the Atlas troubleshooting take and why?", "expected_docs": ["01"], "key_facts": ["April 8 to 19", "about a week lost checking the load balancer and network"]},
+    {"id": "Q4",  "question": "Which database did Orion choose and why?", "expected_docs": ["03"], "key_facts": ["Postgres 15", "relational data", "transactions", "existing operations expertise"]},
+    {"id": "Q5",  "question": "Why was MongoDB rejected for Orion?", "expected_docs": ["03"], "key_facts": ["weaker transactional guarantees", "operational burden", "loss of relational integrity"]},
+    {"id": "Q6",  "question": "Who owns the Orion database decision?", "expected_docs": ["03"], "key_facts": ["Meera Nair", "approved by Karthik Subramanian"]},
+    {"id": "Q7",  "question": "What was the original Orion launch date and budget?", "expected_docs": ["02"], "key_facts": ["2027-03-15", "Rs 20 lakh"]},
+    {"id": "Q8",  "question": "What is the current Orion launch date?", "expected_docs": ["13", "10"], "key_facts": ["2027-05-20", "earlier moved from 2027-05-01 and 2027-03-15"], "needs_live_doc": true},
+    {"id": "Q9",  "question": "Why did the Orion budget increase to Rs 26 lakh?", "expected_docs": ["10"], "key_facts": ["two contract engineers Rs 3 lakh", "KYC licence Rs 2 lakh", "testing Rs 1 lakh"]},
+    {"id": "Q10", "question": "How long did VerifyIQ onboarding take?", "expected_docs": ["09"], "key_facts": ["5 weeks", "1 week planned"]},
+    {"id": "Q11", "question": "What delayed vendor onboarding on Helios?", "expected_docs": ["08"], "key_facts": ["security questionnaire", "data processing agreement", "started after contract signed"]},
+    {"id": "Q12", "question": "What is the security requirement for third-party vendors?", "expected_docs": ["07"], "key_facts": ["security questionnaire reviewed", "legal approves data processing agreement", "5 to 7 working days"]},
+    {"id": "Q13", "question": "What fixed the Helios cache timeouts?", "expected_docs": ["05"], "key_facts": ["reuse Redis connections", "timeout raised to 800 ms", "circuit breaker"]},
+    {"id": "Q14", "question": "What is the status of the vendor onboarding checklist action item?", "expected_docs": ["08", "09", "11"], "key_facts": ["owner Ananya Das", "due 2026-10-01", "not started"]},
+    {"id": "Q15", "question": "What alternatives were rejected?", "follow_up_to": "Q4", "expected_docs": ["03"], "key_facts": ["MongoDB", "DynamoDB"]}
+  ],
+  "unanswerable": [
+    {"id": "U1", "question": "What is the Orion mobile app's App Store rating?"},
+    {"id": "U2", "question": "Who is NovaTech's largest customer by revenue?"},
+    {"id": "U3", "question": "What is the salary band for a senior backend engineer?"},
+    {"id": "U4", "question": "Which cloud region does Atlas run in?"},
+    {"id": "U5", "question": "What did the board decide about acquisitions in 2026?"}
+  ],
+  "discovery": [
+    {"id": "D1", "current_work_file": "live_demo/current_work_orion_504_issue.txt", "expected_top_doc": "01", "should_not_be_top": "05", "why": "Atlas connection pool fix matches the Orion symptoms"},
+    {"id": "D2", "current_work_text": "Planning a new Helios vendor integration for map tiles. What should we watch for?", "expected_docs": ["04", "07", "08", "09"], "why": "vendor onboarding lessons and security policy"},
+    {"id": "D3", "current_work_text": "Proposal: use MongoDB for Orion activity logs.", "expected_docs": ["03"], "why": "earlier decision rejecting MongoDB, with reasons"}
+  ],
+  "conflicts": [
+    {"id": "C1", "docs": ["02", "10"], "expected": "launch date and budget changed (2027-03-15 to 2027-05-01, Rs 20L to Rs 26L)"},
+    {"id": "C2", "docs": ["10", "13"], "expected": "launch date moved again (2027-05-01 to 2027-05-20)", "needs_live_doc": true},
+    {"id": "C3", "docs": ["03", "13"], "expected": "related prior decision: MongoDB was rejected on 2026-08-18; flag as a prior decision, not a hard contradiction", "needs_live_doc": true}
+  ]
+}

@@ -1,0 +1,9 @@
+NOVATECH | PROJECT ORION | MOBILE UI DESIGN NOTES
+Date: 2026-09-25
+Author: Nisha Rao (Designer)
+Source type: Design document
+
+Design principles: one task per screen, large touch targets (minimum 48 px), progress indicator on every onboarding step, plain-language error messages.
+Flow: Register > Verify phone > Upload company documents > Identity verification > Review agreement > Sign > Welcome.
+Accessibility: support system font scaling, minimum contrast 4.5:1, screen reader labels on all form fields.
+Open items: choose a document scanner SDK; decide whether to support Hindi and Tamil at launch. Usability test with 5 partners planned for November.

@@ -1,0 +1,24 @@
+NOVATECH | PROJECT HELIOS | DESIGN DOCUMENT: REDIS CACHE FOR LIVE POSITIONS
+Date: 2026-07-02
+Author: Rahul Menon (Tech Lead, Helios)
+Source type: Design document
+
+1. BACKGROUND
+Helios is the logistics tracking dashboard. It shows live vehicle positions on a map. Dashboard load times reached 6 to 9 seconds during peak hours, so we added a Redis cache for the latest position of each vehicle.
+
+2. PROBLEM OBSERVED IN STAGING
+Under load, the dashboard intermittently timed out when reading from the cache. Cache latency spiked to several seconds every few minutes.
+
+3. ROOT CAUSE
+Each request opened a new TLS connection to Redis. Under load the handshake cost and the Redis maxclients setting caused new connections to be refused or delayed. This is specific to our cache client configuration.
+
+4. FIX
+- Reuse long-lived Redis connections through a shared client
+- Increased client timeout from 200 ms to 800 ms
+- Added a circuit breaker so the dashboard falls back to the database when the cache is slow
+
+5. RESULT
+p95 cache latency fell from 2.4 seconds to 35 ms. Dashboard load time is now under 1.5 seconds at peak.
+
+6. NOTES
+The cache stores only non-sensitive position data. TTL is 30 seconds.

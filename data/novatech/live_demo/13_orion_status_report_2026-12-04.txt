@@ -1,0 +1,24 @@
+NOVATECH | PROJECT ORION | WEEKLY STATUS REPORT
+Date: 2026-12-04
+Author: Divya Krishnan
+Source type: Status report
+
+OVERALL STATUS: Amber
+
+PROGRESS
+- Internal alpha delivered on 2026-11-20.
+- Document upload and identity verification flows are integrated with the VerifyIQ sandbox.
+- Load testing on staging started 2026-12-01. Intermittent gateway errors under load are being investigated (ticket ORION-214).
+
+SCHEDULE UPDATE
+Because of the load testing findings and the need for a longer partner beta, the general launch date moves from 2027-05-01 to 2027-05-20. The partner beta now starts 2027-03-10.
+
+BUDGET
+Total budget remains Rs 26 lakh. Rs 1.5 lakh of contingency has been used for additional performance testing. Remaining contingency: Rs 0.5 lakh.
+
+NEW PROPOSAL
+To speed up development of the notifications and activity feed, the team is considering MongoDB as a separate store for activity logs. Decision to be taken at next week's architecture review.
+
+RISKS
+- Performance issues from ORION-214 may delay beta.
+- Vendor licence upgrade for VerifyIQ not yet signed.

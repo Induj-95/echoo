@@ -1,0 +1,35 @@
+NOVATECH | PROJECT ATLAS | Q2 2026 PROJECT REPORT
+Date: 2026-06-28
+Author: Priya Raman (Tech Lead, Atlas)
+Distribution: Engineering, Finance, Product
+Source type: Project report
+
+1. SUMMARY
+Atlas (customer billing and self-service portal API) completed Q2 with 14 of 16 planned milestones delivered. The invoice-download feature and the multi-currency statement export both shipped in May. Two milestones (SSO for enterprise customers and audit log export) moved to Q3.
+
+2. MILESTONES
+- Invoice PDF download: shipped 2026-05-06
+- Multi-currency statements: shipped 2026-05-27
+- Usage-based billing preview: shipped 2026-06-10
+- Enterprise SSO: moved to Q3 (dependency on identity vendor)
+- Audit log export: moved to Q3
+
+3. BUDGET
+Approved budget for the year: Rs 38 lakh. Spent to date: Rs 35.2 lakh. Forecast to finish within budget. Contractor spend was 4 percent above plan because of the extended April troubleshooting effort described below.
+
+4. INCIDENT REVIEW: APRIL INTERMITTENT TIMEOUTS
+Between 2026-04-08 and 2026-04-19 the API returned intermittent timeouts during month-end billing runs and on busy afternoons. Roughly 8 to 12 percent of requests failed, and customers saw gateway timeout errors in the portal. CPU on both the application servers and the database stayed below 40 percent, which made the problem hard to explain.
+The team first suspected the load balancer and network layer and spent about a week changing timeout values with no effect. The actual root cause was database connection pool exhaustion. Each of the six application instances kept a pool of 20 connections, which together exceeded the Postgres max_connections limit of 100 during bursts, and long-running report queries held connections open so new requests queued until they timed out.
+The fix had four parts: (a) raised the Postgres connection limit and right-sized the per-instance pool, (b) introduced PgBouncer in transaction pooling mode in front of the database, (c) set a 30 second statement timeout, and (d) moved heavy reporting queries to a read replica. After the change, failed requests dropped from about 9 percent to under 0.1 percent and have stayed there since.
+Lesson learned: when timeouts appear while CPU is low, check pg_stat_activity and connection counts before touching the network layer. We lost roughly seven days by looking in the wrong place.
+
+5. VENDOR NOTES
+The payment gateway vendor (PayNest) took three weeks to onboard against a one week estimate. See the separate vendor note dated 2026-03-22.
+
+6. RISKS FOR Q3
+- Identity vendor delivery date for SSO is not confirmed.
+- Two engineers have planned leave in August.
+- Audit log export needs a storage decision (object storage vs database).
+
+7. NEXT QUARTER FOCUS
+Finish SSO, audit log export, and begin the invoice dispute workflow.

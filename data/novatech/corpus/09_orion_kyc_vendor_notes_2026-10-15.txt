@@ -1,0 +1,17 @@
+NOVATECH | PROJECT ORION | KYC VENDOR ONBOARDING NOTES
+Date: 2026-10-15
+Author: Divya Krishnan
+Source type: Internal note
+
+Vendor: VerifyIQ (identity and document verification)
+Planned onboarding: 1 week. Actual onboarding: 5 weeks, completed 2026-10-12.
+
+Timeline:
+- Contract signed 2026-09-07
+- Security questionnaire completed 2026-09-22 (no template available, built from scratch)
+- Security team review closed 2026-10-01
+- Data processing agreement approved by legal 2026-10-06
+- Sandbox credentials received 2026-10-12
+
+Impact: identity verification integration started five weeks later than the plan in the kickoff document. This is the main driver for revisiting the launch date.
+Observation: this is the same pattern seen on other projects. Procurement mentioned a checklist is being discussed, but nothing is available yet.

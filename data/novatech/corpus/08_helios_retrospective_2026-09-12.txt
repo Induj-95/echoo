@@ -1,0 +1,23 @@
+NOVATECH | PROJECT HELIOS | V1 RETROSPECTIVE
+Date: 2026-09-12
+Facilitator: Rahul Menon
+Source type: Retrospective notes
+
+WHAT WENT WELL
+- Dashboard v1 launched on 2026-08-20, one week after target.
+- Cache fix brought load times under 1.5 seconds.
+- Designer and frontend worked closely; fewer rework cycles than in earlier projects.
+
+WHAT DID NOT GO WELL
+- The GPS data vendor (TrackMate) took four weeks to onboard against a one week plan. The security questionnaire and the data processing agreement were the long poles. We started both only after the contract was signed.
+- Release notes were written after launch rather than during development.
+- Two sprints lost to unclear ownership of the alerts module.
+
+LESSONS
+- Start the vendor security questionnaire in parallel with commercial negotiation, not after.
+- Assign module owners at sprint planning.
+
+ACTION ITEMS
+1. Create a standard vendor onboarding checklist and a pre-filled security questionnaire. Owner: Ananya Das (Procurement). Due: 2026-10-01. Status at time of writing: not started.
+2. Write release notes as part of the definition of done. Owner: Rahul Menon.
+3. Assign a named owner for each Helios module. Owner: Rahul Menon.

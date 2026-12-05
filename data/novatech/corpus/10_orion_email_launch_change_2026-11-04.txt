@@ -1,0 +1,19 @@
+From: Karthik Subramanian
+To: Sanjay Iyer; Divya Krishnan; Finance Team; Orion Stakeholders
+Date: 2026-11-04
+Subject: Orion launch date and budget revision
+Source type: Email
+
+Hi all,
+
+After reviewing the KYC vendor delay and the partner document upload feature that was added to scope in October, we are revising the Orion plan.
+
+- Launch date moves from 2027-03-15 to 2027-05-01.
+- Budget increases from Rs 20 lakh to Rs 26 lakh.
+
+The additional Rs 6 lakh covers: Rs 3 lakh for two contract engineers for 12 weeks, Rs 2 lakh for the higher KYC licence tier needed for document verification, and Rs 1 lakh for extra security and performance testing.
+
+The partner beta with 20 partners will now start in March 2027 instead of January. Please update your dashboards. Finance, please process the revised allocation by 2026-11-15.
+
+Regards,
+Karthik
