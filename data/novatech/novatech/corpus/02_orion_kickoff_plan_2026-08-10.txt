@@ -1,0 +1,32 @@
+NOVATECH | PROJECT ORION | KICKOFF AND PLANNING DOCUMENT
+Date: 2026-08-10
+Author: Divya Krishnan (Product Manager, Orion)
+Reviewers: Karthik Subramanian, Sanjay Iyer
+Source type: Planning document
+
+1. PURPOSE
+Orion is a mobile-first partner onboarding platform. Channel partners will register, upload documents, complete identity verification, and sign agreements from a phone, replacing the current email and spreadsheet process that takes about 12 days per partner.
+
+2. TARGETS
+- Launch date: 2027-03-15
+- Approved budget: Rs 20 lakh
+- Team: 6 engineers, 1 designer, 1 QA, 1 product manager
+- Success metric: median partner onboarding time under 3 days
+
+3. MILESTONES
+- 2026-09-01: KYC vendor selected
+- 2026-09-15: Architecture finalised
+- 2026-11-15: Internal alpha
+- 2027-01-31: Partner beta with 20 partners
+- 2027-03-15: General launch
+
+4. ASSUMPTIONS
+- KYC vendor onboarding takes about one week once the contract is signed.
+- Existing Atlas infrastructure patterns can be reused.
+- No major scope additions after kickoff.
+
+5. BUDGET BREAKDOWN
+Engineering effort Rs 13 lakh, KYC vendor fees Rs 3 lakh, infrastructure Rs 2 lakh, testing and security review Rs 2 lakh.
+
+6. OPEN QUESTIONS
+Which database to use for partner and contract data; to be decided at the architecture meeting.

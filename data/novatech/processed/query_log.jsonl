@@ -1,0 +1,27 @@
+{"time": "2026-12-05T19:12:03", "question": "why did onion chose postgres?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T19:20:31", "question": "why did orion chose postgres", "found": false, "doc_ids": []}
+{"time": "2026-12-05T19:30:03", "question": "why did orion chose postgres?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T19:41:12", "question": "Why did Orion choose Postgres?", "found": true, "doc_ids": ["03_orion_architecture_meeting_2026-08-18"]}
+{"time": "2026-12-05T19:42:30", "question": "What alternatives were rejected?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T19:42:58", "question": "What is the Orion app's App Store rating?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T22:03:19", "question": "Why did Orion choose Postgres?", "found": true, "doc_ids": ["03_orion_architecture_meeting_2026-08-18"]}
+{"time": "2026-12-05T22:03:59", "question": "What alternatives were rejected?", "found": true, "doc_ids": ["03_orion_architecture_meeting_2026-08-18"]}
+{"time": "2026-12-05T22:07:24", "question": "What caused the April 2026 API timeouts in Atlas?", "found": true, "doc_ids": ["01_atlas_q2_2026_project_report"]}
+{"time": "2026-12-05T22:07:46", "question": "How was the Atlas timeout problem fixed?", "found": true, "doc_ids": ["01_atlas_q2_2026_project_report"]}
+{"time": "2026-12-05T22:08:10", "question": "How long did the Atlas troubleshooting take and why?", "found": true, "doc_ids": ["01_atlas_q2_2026_project_report"]}
+{"time": "2026-12-05T22:08:34", "question": "Which database did Orion choose and why?", "found": true, "doc_ids": ["03_orion_architecture_meeting_2026-08-18"]}
+{"time": "2026-12-05T22:08:59", "question": "Why was MongoDB rejected for Orion?", "found": true, "doc_ids": ["03_orion_architecture_meeting_2026-08-18"]}
+{"time": "2026-12-05T22:09:25", "question": "Who owns the Orion database decision?", "found": true, "doc_ids": ["03_orion_architecture_meeting_2026-08-18"]}
+{"time": "2026-12-05T22:09:48", "question": "What was the original Orion launch date and budget?", "found": true, "doc_ids": ["02_orion_kickoff_plan_2026-08-10"]}
+{"time": "2026-12-05T22:10:13", "question": "Why did the Orion budget increase to Rs 26 lakh?", "found": true, "doc_ids": ["10_orion_email_launch_change_2026-11-04"]}
+{"time": "2026-12-05T22:10:37", "question": "How long did VerifyIQ onboarding take?", "found": true, "doc_ids": ["09_orion_kyc_vendor_notes_2026-10-15"]}
+{"time": "2026-12-05T22:11:03", "question": "What delayed vendor onboarding on Helios?", "found": true, "doc_ids": ["08_helios_retrospective_2026-09-12"]}
+{"time": "2026-12-05T22:11:25", "question": "What is the security requirement for third-party vendors?", "found": true, "doc_ids": ["07_it_security_policy_memo_2026-05-20"]}
+{"time": "2026-12-05T22:11:47", "question": "What fixed the Helios cache timeouts?", "found": true, "doc_ids": ["05_helios_cache_design_doc_2026-07-02"]}
+{"time": "2026-12-05T22:12:12", "question": "What is the status of the vendor onboarding checklist action item?", "found": true, "doc_ids": ["08_helios_retrospective_2026-09-12"]}
+{"time": "2026-12-05T22:12:37", "question": "What alternatives were rejected?", "found": true, "doc_ids": ["03_orion_architecture_meeting_2026-08-18"]}
+{"time": "2026-12-05T22:13:00", "question": "What is the Orion mobile app's App Store rating?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T22:13:25", "question": "Who is NovaTech's largest customer by revenue?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T22:13:49", "question": "What is the salary band for a senior backend engineer?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T22:14:13", "question": "Which cloud region does Atlas run in?", "found": false, "doc_ids": []}
+{"time": "2026-12-05T22:14:38", "question": "What did the board decide about acquisitions in 2026?", "found": false, "doc_ids": []}

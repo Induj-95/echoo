@@ -1,0 +1,15 @@
+NOVATECH | PROJECT ATLAS | VENDOR ONBOARDING NOTE
+Date: 2026-03-22
+Author: Priya Raman
+Source type: Internal note
+
+Vendor: PayNest (payment gateway)
+Planned onboarding: 1 week. Actual onboarding: 3 weeks.
+
+What caused the delay:
+- The vendor required a completed security questionnaire from NovaTech before issuing sandbox credentials. Nobody had a template, so it took 6 working days to compile.
+- Legal review of the data processing agreement took 8 working days.
+- Sandbox access was issued only after both items were closed.
+
+Impact: payment integration testing started two weeks late and squeezed the end of the March sprint.
+Suggestion: we should have a standard vendor onboarding checklist with a pre-filled security questionnaire so every project does not start from zero.

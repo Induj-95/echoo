@@ -1,0 +1,1296 @@
+[
+  {
+    "type": "update",
+    "date": "2026-06-28",
+    "quote": "Atlas (customer billing and self-service portal API) completed Q2 with 14 of 16 planned milestones delivered. The invoice-download feature and the multi-currency statement export both shipped in May. Two milestones (SSO for enterprise customers and audit log export) moved to Q3.",
+    "title": "Atlas Q2 2026 milestone delivery update",
+    "summary": "Project Atlas completed Q2 2026 with 14 of 16 planned milestones delivered, including invoice PDF download (2026-05-06), multi-currency statements (2026-05-27), and usage-based billing preview (2026-06-10). Enterprise SSO and audit log export were moved to Q3.",
+    "people": [
+      "Priya Raman"
+    ],
+    "confidence": 1,
+    "project": "Atlas",
+    "id": "ku_01_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "01_atlas_q2_2026_project_report",
+      "filename": "01_atlas_q2_2026_project_report.txt",
+      "doc_date": "2026-06-28",
+      "source_type": "Project report"
+    }
+  },
+  {
+    "summary": "Project Atlas has spent Rs 35.2 lakh of its Rs 38 lakh approved annual budget and is forecast to finish within budget. Contractor spend was 4 percent above plan due to the extended April troubleshooting effort.",
+    "people": [
+      "Priya Raman"
+    ],
+    "title": "Atlas Q2 2026 budget status",
+    "confidence": 1,
+    "quote": "Approved budget for the year: Rs 38 lakh. Spent to date: Rs 35.2 lakh. Forecast to finish within budget. Contractor spend was 4 percent above plan because of the extended April troubleshooting effort described below.",
+    "date": "2026-06-28",
+    "type": "update",
+    "project": "Atlas",
+    "id": "ku_01_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "01_atlas_q2_2026_project_report",
+      "filename": "01_atlas_q2_2026_project_report.txt",
+      "doc_date": "2026-06-28",
+      "source_type": "Project report"
+    }
+  },
+  {
+    "date": "2026-04-08",
+    "type": "problem",
+    "quote": "Between 2026-04-08 and 2026-04-19 the API returned intermittent timeouts during month-end billing runs and on busy afternoons. Roughly 8 to 12 percent of requests failed, and customers saw gateway timeout errors in the portal.",
+    "title": "Atlas April API timeouts caused by Postgres connection pool exhaustion",
+    "project": "Atlas",
+    "confidence": 1,
+    "tech": [
+      "Postgres"
+    ],
+    "summary": "Between 2026-04-08 and 2026-04-19, the Atlas API experienced intermittent timeouts with 8 to 12 percent of requests failing while CPU stayed below 40 percent. The root cause was database connection pool exhaustion: six application instances each kept 20 connections, exceeding Postgres max_connections of 100 during bursts while long-running report queries held connections open.",
+    "id": "ku_01_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "01_atlas_q2_2026_project_report",
+      "filename": "01_atlas_q2_2026_project_report.txt",
+      "doc_date": "2026-06-28",
+      "source_type": "Project report"
+    }
+  },
+  {
+    "quote": "The fix had four parts: (a) raised the Postgres connection limit and right-sized the per-instance pool, (b) introduced PgBouncer in transaction pooling mode in front of the database, (c) set a 30 second statement timeout, and (d) moved heavy reporting queries to a read replica.",
+    "confidence": 1,
+    "date": "2026-04-19",
+    "type": "solution",
+    "title": "PgBouncer and query offloading resolved Atlas API timeouts",
+    "summary": "To resolve the April API timeouts on Atlas, the team raised the Postgres connection limit, right-sized per-instance pools, added PgBouncer in transaction pooling mode, set a 30-second statement timeout, and moved heavy reporting queries to a read replica. Failed requests dropped from about 9 percent to under 0.1 percent.",
+    "tech": [
+      "Postgres",
+      "PgBouncer"
+    ],
+    "project": "Atlas",
+    "id": "ku_01_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "01_atlas_q2_2026_project_report",
+      "filename": "01_atlas_q2_2026_project_report.txt",
+      "doc_date": "2026-06-28",
+      "source_type": "Project report"
+    }
+  },
+  {
+    "type": "lesson",
+    "date": "2026-06-28",
+    "project": "Atlas",
+    "confidence": 1,
+    "summary": "When timeouts occur while CPU is low on Atlas, teams should check pg_stat_activity and connection counts before investigating the network layer. The Atlas team lost roughly seven days troubleshooting the load balancer and network layer.",
+    "quote": "Lesson learned: when timeouts appear while CPU is low, check pg_stat_activity and connection counts before touching the network layer. We lost roughly seven days by looking in the wrong place.",
+    "title": "Check pg_stat_activity before network layer on low-CPU timeouts",
+    "tech": [
+      "Postgres"
+    ],
+    "id": "ku_01_05",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "01_atlas_q2_2026_project_report",
+      "filename": "01_atlas_q2_2026_project_report.txt",
+      "doc_date": "2026-06-28",
+      "source_type": "Project report"
+    }
+  },
+  {
+    "confidence": 1,
+    "title": "PayNest onboarding took three weeks vs one week estimate",
+    "tech": [
+      "PayNest"
+    ],
+    "summary": "Payment gateway vendor PayNest took three weeks to onboard for Project Atlas against a one-week estimate.",
+    "quote": "The payment gateway vendor (PayNest) took three weeks to onboard against a one week estimate. See the separate vendor note dated 2026-03-22.",
+    "date": "2026-03-22",
+    "type": "problem",
+    "project": "Atlas",
+    "id": "ku_01_06",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "01_atlas_q2_2026_project_report",
+      "filename": "01_atlas_q2_2026_project_report.txt",
+      "doc_date": "2026-06-28",
+      "source_type": "Project report"
+    },
+    "duplicate_of": "ku_04_01"
+  },
+  {
+    "project": "Atlas",
+    "title": "Atlas audit log export needs storage decision",
+    "quote": "Audit log export needs a storage decision (object storage vs database).",
+    "confidence": 1,
+    "summary": "Project Atlas needs a storage decision between object storage and database for the audit log export milestone in Q3.",
+    "type": "action_item",
+    "date": "2026-06-28",
+    "id": "ku_01_07",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "01_atlas_q2_2026_project_report",
+      "filename": "01_atlas_q2_2026_project_report.txt",
+      "doc_date": "2026-06-28",
+      "source_type": "Project report"
+    }
+  },
+  {
+    "project": "Orion",
+    "quote": "Orion is a mobile-first partner onboarding platform. Channel partners will register, upload documents, complete identity verification, and sign agreements from a phone, replacing the current email and spreadsheet process that takes about 12 days per partner.",
+    "people": [
+      "Divya Krishnan",
+      "Karthik Subramanian",
+      "Sanjay Iyer"
+    ],
+    "date": "2026-08-10",
+    "confidence": 1,
+    "title": "Project Orion kickoff and platform purpose",
+    "summary": "Project Orion kicked off on 2026-08-10 as a mobile-first partner onboarding platform. It will allow channel partners to register, upload documents, verify identity, and sign agreements from a phone, replacing an email and spreadsheet process that takes about 12 days per partner.",
+    "type": "event",
+    "id": "ku_02_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "02_orion_kickoff_plan_2026-08-10",
+      "filename": "02_orion_kickoff_plan_2026-08-10.txt",
+      "doc_date": "2026-08-10",
+      "source_type": "Planning document"
+    }
+  },
+  {
+    "type": "update",
+    "quote": "- Launch date: 2027-03-15\n- Approved budget: Rs 20 lakh\n- Team: 6 engineers, 1 designer, 1 QA, 1 product manager\n- Success metric: median partner onboarding time under 3 days",
+    "people": [
+      "Divya Krishnan"
+    ],
+    "summary": "Project Orion's targets are a 2027-03-15 launch date, an approved budget of Rs 20 lakh, and a team of 6 engineers, 1 designer, 1 QA, and 1 product manager. The success metric is a median partner onboarding time under 3 days.",
+    "date": "2026-08-10",
+    "project": "Orion",
+    "title": "Project Orion launch, budget, team, and success targets",
+    "confidence": 1,
+    "id": "ku_02_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "02_orion_kickoff_plan_2026-08-10",
+      "filename": "02_orion_kickoff_plan_2026-08-10.txt",
+      "doc_date": "2026-08-10",
+      "source_type": "Planning document"
+    },
+    "superseded_by": "ku_09_03"
+  },
+  {
+    "project": "Orion",
+    "confidence": 1,
+    "people": [
+      "Divya Krishnan"
+    ],
+    "quote": "- 2026-09-01: KYC vendor selected\n- 2026-09-15: Architecture finalised\n- 2026-11-15: Internal alpha\n- 2027-01-31: Partner beta with 20 partners\n- 2027-03-15: General launch",
+    "type": "update",
+    "date": "2026-08-10",
+    "summary": "Project Orion's planned milestones are KYC vendor selection on 2026-09-01, architecture finalisation on 2026-09-15, internal alpha on 2026-11-15, partner beta with 20 partners on 2027-01-31, and general launch on 2027-03-15.",
+    "title": "Project Orion milestone schedule",
+    "id": "ku_02_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "02_orion_kickoff_plan_2026-08-10",
+      "filename": "02_orion_kickoff_plan_2026-08-10.txt",
+      "doc_date": "2026-08-10",
+      "source_type": "Planning document"
+    },
+    "superseded_by": "ku_10_01"
+  },
+  {
+    "title": "Project Orion budget breakdown",
+    "confidence": 1,
+    "type": "update",
+    "summary": "Project Orion's Rs 20 lakh budget is allocated as Rs 13 lakh for engineering effort, Rs 3 lakh for KYC vendor fees, Rs 2 lakh for infrastructure, and Rs 2 lakh for testing and security review.",
+    "date": "2026-08-10",
+    "people": [
+      "Divya Krishnan"
+    ],
+    "quote": "Engineering effort Rs 13 lakh, KYC vendor fees Rs 3 lakh, infrastructure Rs 2 lakh, testing and security review Rs 2 lakh.",
+    "project": "Orion",
+    "id": "ku_02_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "02_orion_kickoff_plan_2026-08-10",
+      "filename": "02_orion_kickoff_plan_2026-08-10.txt",
+      "doc_date": "2026-08-10",
+      "source_type": "Planning document"
+    },
+    "superseded_by": "ku_10_02"
+  },
+  {
+    "project": "Orion",
+    "people": [
+      "Divya Krishnan"
+    ],
+    "title": "Decide database for Orion partner and contract data",
+    "date": "2026-08-10",
+    "summary": "For Project Orion, the team needs to decide which database to use for partner and contract data at the architecture meeting.",
+    "quote": "Which database to use for partner and contract data; to be decided at the architecture meeting.",
+    "type": "action_item",
+    "confidence": 1,
+    "id": "ku_02_05",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "02_orion_kickoff_plan_2026-08-10",
+      "filename": "02_orion_kickoff_plan_2026-08-10.txt",
+      "doc_date": "2026-08-10",
+      "source_type": "Planning document"
+    },
+    "superseded_by": "ku_03_01"
+  },
+  {
+    "date": "2026-08-18",
+    "title": "Orion selects managed Postgres 15 as primary datastore",
+    "alternatives_rejected": [
+      "MongoDB: weaker transactional guarantees for the onboarding workflow, added operational burden of a second stack for a team of six, and loss of relational integrity (joins and constraints).",
+      "DynamoDB: vendor lock-in, harder ad hoc reporting for the business team, and unpredictable costs with partner document access patterns."
+    ],
+    "summary": "Project Orion will use managed Postgres 15 as its primary datastore, with JSONB columns for flexible fields. Meera Nair is the decision owner, Arjun Patel is the infrastructure owner, and Karthik Subramanian approved the decision.",
+    "confidence": 1,
+    "rationale": "Orion data is highly relational and requires transactional guarantees for the onboarding state machine. Managed Postgres is already operated for Atlas with existing backups, monitoring, and runbooks, and JSONB columns will handle flexible fields.",
+    "project": "Orion",
+    "tech": [
+      "Postgres 15",
+      "JSONB",
+      "MongoDB",
+      "DynamoDB"
+    ],
+    "people": [
+      "Meera Nair",
+      "Arjun Patel",
+      "Karthik Subramanian"
+    ],
+    "quote": "DECISION: Orion will use managed Postgres 15 as the primary datastore. MongoDB was rejected because of weaker transactional guarantees for the onboarding workflow, the added operational burden, and loss of relational integrity.",
+    "type": "decision",
+    "id": "ku_03_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "03_orion_architecture_meeting_2026-08-18",
+      "filename": "03_orion_architecture_meeting_2026-08-18.txt",
+      "doc_date": "2026-08-18",
+      "source_type": "Meeting transcript"
+    }
+  },
+  {
+    "type": "action_item",
+    "title": "Meera Nair to publish Orion schema draft by 2026-09-05",
+    "date": "2026-08-18",
+    "people": [
+      "Meera Nair"
+    ],
+    "quote": "ACTION: Meera to publish the schema draft by 2026-09-05.",
+    "summary": "Meera Nair will publish the Project Orion database schema draft by 2026-09-05.",
+    "project": "Orion",
+    "confidence": 1,
+    "id": "ku_03_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "03_orion_architecture_meeting_2026-08-18",
+      "filename": "03_orion_architecture_meeting_2026-08-18.txt",
+      "doc_date": "2026-08-18",
+      "source_type": "Meeting transcript"
+    }
+  },
+  {
+    "project": "Orion",
+    "summary": "Arjun Patel will provision the Project Orion staging database by 2026-09-12.",
+    "type": "action_item",
+    "title": "Arjun Patel to provision Orion staging database by 2026-09-12",
+    "tech": [
+      "Postgres 15"
+    ],
+    "people": [
+      "Arjun Patel"
+    ],
+    "quote": "Arjun to provision the staging database by 2026-09-12.",
+    "confidence": 1,
+    "date": "2026-08-18",
+    "id": "ku_03_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "03_orion_architecture_meeting_2026-08-18",
+      "filename": "03_orion_architecture_meeting_2026-08-18.txt",
+      "doc_date": "2026-08-18",
+      "source_type": "Meeting transcript"
+    }
+  },
+  {
+    "title": "Atlas Postgres experience: no integrity issues, watch connection management",
+    "summary": "Atlas has run on Postgres for two years without data integrity issues, though Priya Raman noted that connection management requires care as traffic grows.",
+    "date": "2026-08-18",
+    "project": "Atlas",
+    "tech": [
+      "Postgres"
+    ],
+    "people": [
+      "Priya Raman"
+    ],
+    "type": "lesson",
+    "confidence": 0.9,
+    "quote": "Atlas has run on Postgres for two years without data integrity problems. I would just be careful about connection management as traffic grows.",
+    "id": "ku_03_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "03_orion_architecture_meeting_2026-08-18",
+      "filename": "03_orion_architecture_meeting_2026-08-18.txt",
+      "doc_date": "2026-08-18",
+      "source_type": "Meeting transcript"
+    }
+  },
+  {
+    "type": "problem",
+    "quote": "Planned onboarding: 1 week. Actual onboarding: 3 weeks.",
+    "people": [
+      "Priya Raman"
+    ],
+    "date": "2026-03-22",
+    "summary": "For Project Atlas, onboarding the payment gateway vendor PayNest took 3 weeks instead of the planned 1 week, causing payment integration testing to start two weeks late and squeezing the end of the March sprint.",
+    "tech": [
+      "PayNest"
+    ],
+    "title": "PayNest onboarding took 3 weeks instead of 1 week",
+    "project": "Atlas",
+    "confidence": 1,
+    "id": "ku_04_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "04_atlas_paynest_vendor_note_2026-03-22",
+      "filename": "04_atlas_paynest_vendor_note_2026-03-22.txt",
+      "doc_date": "2026-03-22",
+      "source_type": "Internal note"
+    },
+    "duplicate_of": "ku_01_06"
+  },
+  {
+    "quote": "The vendor required a completed security questionnaire from NovaTech before issuing sandbox credentials. Nobody had a template, so it took 6 working days to compile.",
+    "tech": [
+      "PayNest"
+    ],
+    "people": [
+      "Priya Raman"
+    ],
+    "date": "2026-03-22",
+    "title": "Missing security questionnaire template delayed PayNest onboarding by 6 days",
+    "type": "problem",
+    "summary": "During Project Atlas onboarding, PayNest required a completed security questionnaire from NovaTech before issuing sandbox credentials, which took 6 working days to compile because no template existed.",
+    "confidence": 1,
+    "project": "Atlas",
+    "id": "ku_04_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "04_atlas_paynest_vendor_note_2026-03-22",
+      "filename": "04_atlas_paynest_vendor_note_2026-03-22.txt",
+      "doc_date": "2026-03-22",
+      "source_type": "Internal note"
+    }
+  },
+  {
+    "title": "Legal review of PayNest DPA took 8 working days",
+    "quote": "Legal review of the data processing agreement took 8 working days.\n- Sandbox access was issued only after both items were closed.",
+    "confidence": 1,
+    "people": [
+      "Priya Raman"
+    ],
+    "type": "problem",
+    "date": "2026-03-22",
+    "project": "Atlas",
+    "tech": [
+      "PayNest"
+    ],
+    "summary": "For Project Atlas, legal review of PayNest's data processing agreement took 8 working days, and PayNest only issued sandbox access after both the legal review and security questionnaire were completed.",
+    "id": "ku_04_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "04_atlas_paynest_vendor_note_2026-03-22",
+      "filename": "04_atlas_paynest_vendor_note_2026-03-22.txt",
+      "doc_date": "2026-03-22",
+      "source_type": "Internal note"
+    }
+  },
+  {
+    "date": "2026-03-22",
+    "type": "lesson",
+    "tech": [
+      "PayNest"
+    ],
+    "people": [
+      "Priya Raman"
+    ],
+    "quote": "Suggestion: we should have a standard vendor onboarding checklist with a pre-filled security questionnaire so every project does not start from zero.",
+    "summary": "Following the PayNest onboarding delay on Project Atlas, Priya Raman suggested creating a standard vendor onboarding checklist with a pre-filled security questionnaire so future projects do not start from zero.",
+    "project": "Atlas",
+    "title": "Create standard vendor onboarding checklist with pre-filled security questionnaire",
+    "confidence": 1,
+    "id": "ku_04_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "04_atlas_paynest_vendor_note_2026-03-22",
+      "filename": "04_atlas_paynest_vendor_note_2026-03-22.txt",
+      "doc_date": "2026-03-22",
+      "source_type": "Internal note"
+    },
+    "superseded_by": "ku_08_07"
+  },
+  {
+    "type": "decision",
+    "title": "Added Redis cache for Helios live vehicle positions",
+    "rationale": "Dashboard load times reached 6 to 9 seconds during peak hours.",
+    "people": [
+      "Rahul Menon"
+    ],
+    "project": "Helios",
+    "date": "2026-07-02",
+    "tech": [
+      "Redis"
+    ],
+    "summary": "For the Helios logistics tracking dashboard, a Redis cache with a 30-second TTL was added for the latest non-sensitive position of each vehicle because dashboard load times reached 6 to 9 seconds during peak hours.",
+    "quote": "Dashboard load times reached 6 to 9 seconds during peak hours, so we added a Redis cache for the latest position of each vehicle.",
+    "confidence": 1,
+    "id": "ku_05_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "05_helios_cache_design_doc_2026-07-02",
+      "filename": "05_helios_cache_design_doc_2026-07-02.txt",
+      "doc_date": "2026-07-02",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "summary": "In Helios staging, the dashboard intermittently timed out reading from the Redis cache under load, with latency spiking to several seconds every few minutes. The root cause was that each request opened a new TLS connection to Redis, causing handshake overhead and hitting the Redis maxclients limit.",
+    "type": "problem",
+    "title": "Redis cache timeouts in Helios staging due to new TLS connections",
+    "confidence": 1,
+    "project": "Helios",
+    "date": "2026-07-02",
+    "quote": "Each request opened a new TLS connection to Redis. Under load the handshake cost and the Redis maxclients setting caused new connections to be refused or delayed.",
+    "tech": [
+      "Redis",
+      "TLS"
+    ],
+    "people": [
+      "Rahul Menon"
+    ],
+    "id": "ku_05_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "05_helios_cache_design_doc_2026-07-02",
+      "filename": "05_helios_cache_design_doc_2026-07-02.txt",
+      "doc_date": "2026-07-02",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "project": "Helios",
+    "tech": [
+      "Redis"
+    ],
+    "people": [
+      "Rahul Menon"
+    ],
+    "title": "Fixed Helios Redis timeouts with shared client, timeout increase, and circuit breaker",
+    "date": "2026-07-02",
+    "summary": "To resolve Helios Redis cache timeouts, the team switched to reusing long-lived Redis connections via a shared client, increased the client timeout from 200 ms to 800 ms, and added a circuit breaker to fall back to the database when the cache is slow.",
+    "confidence": 1,
+    "quote": "- Reuse long-lived Redis connections through a shared client\n- Increased client timeout from 200 ms to 800 ms\n- Added a circuit breaker so the dashboard falls back to the database when the cache is slow",
+    "type": "solution",
+    "id": "ku_05_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "05_helios_cache_design_doc_2026-07-02",
+      "filename": "05_helios_cache_design_doc_2026-07-02.txt",
+      "doc_date": "2026-07-02",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "people": [
+      "Rahul Menon"
+    ],
+    "type": "update",
+    "quote": "p95 cache latency fell from 2.4 seconds to 35 ms. Dashboard load time is now under 1.5 seconds at peak.",
+    "title": "Helios p95 cache latency dropped to 35 ms and peak load under 1.5s",
+    "tech": [
+      "Redis"
+    ],
+    "project": "Helios",
+    "date": "2026-07-02",
+    "confidence": 1,
+    "summary": "Following the Redis client configuration fixes on Helios, p95 cache latency dropped from 2.4 seconds to 35 ms, and dashboard load time is now under 1.5 seconds at peak.",
+    "id": "ku_05_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "05_helios_cache_design_doc_2026-07-02",
+      "filename": "05_helios_cache_design_doc_2026-07-02.txt",
+      "doc_date": "2026-07-02",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "summary": "Effective 2026-03-01, NovaTech employees may work remotely up to three days per week, per an HR policy memo by Lakshmi Venkat (Head of HR). Teams must maintain at least one common in-office day chosen by each team lead.",
+    "type": "decision",
+    "title": "Hybrid work policy allows up to three remote days weekly",
+    "people": [
+      "Lakshmi Venkat"
+    ],
+    "project": "company",
+    "quote": "Effective 2026-03-01, employees may work remotely up to three days per week. Teams must keep at least one common in-office day, to be chosen by each team lead.",
+    "date": "2026-02-11",
+    "confidence": 1,
+    "id": "ku_06_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "06_hr_remote_work_policy_2026-02-11",
+      "filename": "06_hr_remote_work_policy_2026-02-11.txt",
+      "doc_date": "2026-02-11",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "quote": "Employees working from another city for more than two weeks need written approval from their manager and HR.",
+    "date": "2026-02-11",
+    "confidence": 1,
+    "summary": "NovaTech employees who work from another city for more than two weeks must obtain written approval from both their manager and HR.",
+    "project": "company",
+    "people": [
+      "Lakshmi Venkat"
+    ],
+    "title": "Approval required for working from another city over two weeks",
+    "type": "decision",
+    "id": "ku_06_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "06_hr_remote_work_policy_2026-02-11",
+      "filename": "06_hr_remote_work_policy_2026-02-11.txt",
+      "doc_date": "2026-02-11",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "people": [
+      "Lakshmi Venkat"
+    ],
+    "quote": "Equipment: laptops are issued by IT. A one-time home office allowance of Rs 8,000 is available to employees who work remotely at least two days a week. Claims must be submitted with receipts before 2026-06-30.",
+    "project": "company",
+    "date": "2026-02-11",
+    "type": "decision",
+    "summary": "IT issues laptops to NovaTech employees, and a one-time home office allowance of Rs 8,000 is available to those working remotely at least two days a week. Claims with receipts must be submitted before 2026-06-30.",
+    "confidence": 1,
+    "title": "Rs 8,000 home office allowance for remote workers",
+    "id": "ku_06_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "06_hr_remote_work_policy_2026-02-11",
+      "filename": "06_hr_remote_work_policy_2026-02-11.txt",
+      "doc_date": "2026-02-11",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "title": "Annual casual and earned leave policy unchanged",
+    "project": "company",
+    "type": "update",
+    "confidence": 1,
+    "date": "2026-02-11",
+    "summary": "NovaTech's leave policy remains 12 days of casual leave per year and 18 days of earned leave per year. Unused casual leave does not carry over.",
+    "people": [
+      "Lakshmi Venkat"
+    ],
+    "quote": "Leave: casual leave remains 12 days per year, earned leave 18 days. Unused casual leave does not carry over.",
+    "id": "ku_06_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "06_hr_remote_work_policy_2026-02-11",
+      "filename": "06_hr_remote_work_policy_2026-02-11.txt",
+      "doc_date": "2026-02-11",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "title": "MFA mandatory for production and source-code systems",
+    "type": "decision",
+    "summary": "NovaTech CTO Sanjay Iyer and the Security team mandated that multi-factor authentication (MFA) is required for all production and source-code systems starting 2026-06-15.",
+    "date": "2026-05-20",
+    "confidence": 1,
+    "project": "company",
+    "tech": [
+      "MFA"
+    ],
+    "quote": "1. MFA is mandatory for all production and source-code systems from 2026-06-15.",
+    "id": "ku_07_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "07_it_security_policy_memo_2026-05-20",
+      "filename": "07_it_security_policy_memo_2026-05-20.txt",
+      "doc_date": "2026-05-20",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "title": "Shared service account password rotation and storage policy",
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "type": "decision",
+    "summary": "NovaTech policy requires passwords for shared service accounts to be rotated every 90 days and stored exclusively in the company secrets manager.",
+    "date": "2026-05-20",
+    "project": "company",
+    "tech": [
+      "secrets manager"
+    ],
+    "confidence": 1,
+    "quote": "2. Passwords for shared service accounts must be rotated every 90 days and stored in the company secrets manager only.",
+    "id": "ku_07_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "07_it_security_policy_memo_2026-05-20",
+      "filename": "07_it_security_policy_memo_2026-05-20.txt",
+      "doc_date": "2026-05-20",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "project": "company",
+    "title": "Third-party vendor data and credential approval policy",
+    "confidence": 1,
+    "type": "decision",
+    "date": "2026-05-20",
+    "summary": "NovaTech prohibits sharing NovaTech or customer data, or sandbox credentials tied to real accounts, with any vendor until the Security team reviews a completed vendor security questionnaire (typically 5 to 7 working days) and legal approves a data processing agreement.",
+    "quote": "No vendor may receive NovaTech or customer data, or sandbox credentials tied to real accounts, until the Security team has reviewed a completed vendor security questionnaire and legal has approved a data processing agreement. Security review typically takes 5 to 7 working days after submission.",
+    "id": "ku_07_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "07_it_security_policy_memo_2026-05-20",
+      "filename": "07_it_security_policy_memo_2026-05-20.txt",
+      "doc_date": "2026-05-20",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "project": "company",
+    "type": "decision",
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "quote": "4. Laptops must use full-disk encryption. Lost devices must be reported within 4 hours.",
+    "title": "Laptop full-disk encryption and lost device reporting policy",
+    "date": "2026-05-20",
+    "confidence": 1,
+    "summary": "NovaTech requires all laptops to use full-disk encryption and mandates that any lost devices be reported within 4 hours.",
+    "id": "ku_07_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "07_it_security_policy_memo_2026-05-20",
+      "filename": "07_it_security_policy_memo_2026-05-20.txt",
+      "doc_date": "2026-05-20",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "quote": "5. Production database access requires a ticket and manager approval, and is logged.\nExceptions require written approval from the CTO.",
+    "summary": "NovaTech requires a ticket and manager approval for production database access, which is logged; any exceptions to the security policy require written approval from the CTO (Sanjay Iyer).",
+    "date": "2026-05-20",
+    "type": "decision",
+    "confidence": 1,
+    "title": "Production database access and policy exception rules",
+    "project": "company",
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "id": "ku_07_05",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "07_it_security_policy_memo_2026-05-20",
+      "filename": "07_it_security_policy_memo_2026-05-20.txt",
+      "doc_date": "2026-05-20",
+      "source_type": "Policy memo"
+    }
+  },
+  {
+    "date": "2026-08-20",
+    "confidence": 1,
+    "quote": "Dashboard v1 launched on 2026-08-20, one week after target.",
+    "title": "Helios Dashboard v1 launched one week after target",
+    "type": "event",
+    "project": "Helios",
+    "summary": "Project Helios Dashboard v1 launched on 2026-08-20, which was one week after the target date.",
+    "id": "ku_08_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "confidence": 1,
+    "date": "2026-09-12",
+    "quote": "Cache fix brought load times under 1.5 seconds.",
+    "title": "Cache fix reduced Helios load times under 1.5 seconds",
+    "project": "Helios",
+    "summary": "A cache fix for Project Helios brought dashboard load times under 1.5 seconds.",
+    "type": "solution",
+    "id": "ku_08_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    },
+    "duplicate_of": "ku_05_04"
+  },
+  {
+    "date": "2026-09-12",
+    "quote": "The GPS data vendor (TrackMate) took four weeks to onboard against a one week plan. The security questionnaire and the data processing agreement were the long poles. We started both only after the contract was signed.",
+    "project": "Helios",
+    "confidence": 1,
+    "title": "TrackMate vendor onboarding took four weeks instead of one",
+    "tech": [
+      "TrackMate"
+    ],
+    "summary": "Onboarding the GPS data vendor TrackMate for Project Helios took four weeks instead of the planned one week because the security questionnaire and data processing agreement were only started after the contract was signed.",
+    "type": "problem",
+    "id": "ku_08_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "confidence": 1,
+    "date": "2026-09-12",
+    "quote": "Two sprints lost to unclear ownership of the alerts module.",
+    "title": "Two sprints lost to unclear alerts module ownership",
+    "project": "Helios",
+    "summary": "Project Helios lost two sprints due to unclear ownership of the alerts module.",
+    "type": "problem",
+    "id": "ku_08_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "type": "lesson",
+    "quote": "Start the vendor security questionnaire in parallel with commercial negotiation, not after.",
+    "project": "Helios",
+    "summary": "A lesson from Project Helios is to start the vendor security questionnaire in parallel with commercial negotiation rather than after the contract is signed.",
+    "confidence": 1,
+    "date": "2026-09-12",
+    "title": "Start vendor security questionnaire during commercial negotiation",
+    "id": "ku_08_05",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "project": "Helios",
+    "title": "Assign module owners at sprint planning",
+    "summary": "A lesson from Project Helios is to assign module owners at sprint planning.",
+    "date": "2026-09-12",
+    "confidence": 1,
+    "quote": "Assign module owners at sprint planning.",
+    "type": "lesson",
+    "id": "ku_08_06",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "title": "Create standard vendor onboarding checklist and security questionnaire",
+    "people": [
+      "Ananya Das"
+    ],
+    "date": "2026-09-12",
+    "confidence": 1,
+    "type": "action_item",
+    "summary": "Ananya Das (Procurement) is assigned to create a standard vendor onboarding checklist and a pre-filled security questionnaire by 2026-10-01; status was not started as of 2026-09-12.",
+    "quote": "1. Create a standard vendor onboarding checklist and a pre-filled security questionnaire. Owner: Ananya Das (Procurement). Due: 2026-10-01. Status at time of writing: not started.",
+    "project": "Helios",
+    "id": "ku_08_07",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "people": [
+      "Rahul Menon"
+    ],
+    "confidence": 1,
+    "date": "2026-09-12",
+    "project": "Helios",
+    "summary": "Rahul Menon is assigned to ensure release notes are written as part of the definition of done for Project Helios.",
+    "quote": "2. Write release notes as part of the definition of done. Owner: Rahul Menon.",
+    "title": "Write release notes as part of definition of done",
+    "type": "action_item",
+    "id": "ku_08_08",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "summary": "Rahul Menon is assigned to designate a named owner for each Project Helios module.",
+    "confidence": 1,
+    "project": "Helios",
+    "title": "Assign a named owner for each Helios module",
+    "type": "action_item",
+    "quote": "3. Assign a named owner for each Helios module. Owner: Rahul Menon.",
+    "date": "2026-09-12",
+    "people": [
+      "Rahul Menon"
+    ],
+    "id": "ku_08_09",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "08_helios_retrospective_2026-09-12",
+      "filename": "08_helios_retrospective_2026-09-12.txt",
+      "doc_date": "2026-09-12",
+      "source_type": "Retrospective notes"
+    }
+  },
+  {
+    "people": [
+      "Divya Krishnan"
+    ],
+    "type": "problem",
+    "confidence": 1,
+    "tech": [
+      "VerifyIQ"
+    ],
+    "title": "VerifyIQ onboarding took 5 weeks instead of 1 week",
+    "quote": "Vendor: VerifyIQ (identity and document verification)\nPlanned onboarding: 1 week. Actual onboarding: 5 weeks, completed 2026-10-12.",
+    "date": "2026-10-12",
+    "project": "Orion",
+    "summary": "For Project Orion, onboarding the identity and document verification vendor VerifyIQ took 5 weeks instead of the planned 1 week, completing on 2026-10-12.",
+    "id": "ku_09_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "09_orion_kyc_vendor_notes_2026-10-15",
+      "filename": "09_orion_kyc_vendor_notes_2026-10-15.txt",
+      "doc_date": "2026-10-15",
+      "source_type": "Internal note"
+    }
+  },
+  {
+    "summary": "Project Orion's VerifyIQ onboarding milestones spanned from contract signing on 2026-09-07 to receiving sandbox credentials on 2026-10-12, including building a security questionnaire from scratch (completed 2026-09-22), security review closure (2026-10-01), and legal DPA approval (2026-10-06).",
+    "confidence": 1,
+    "project": "Orion",
+    "date": "2026-10-12",
+    "quote": "- Contract signed 2026-09-07\n- Security questionnaire completed 2026-09-22 (no template available, built from scratch)\n- Security team review closed 2026-10-01\n- Data processing agreement approved by legal 2026-10-06\n- Sandbox credentials received 2026-10-12",
+    "title": "VerifyIQ onboarding timeline and milestones for Project Orion",
+    "tech": [
+      "VerifyIQ"
+    ],
+    "type": "event",
+    "people": [
+      "Divya Krishnan"
+    ],
+    "id": "ku_09_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "09_orion_kyc_vendor_notes_2026-10-15",
+      "filename": "09_orion_kyc_vendor_notes_2026-10-15.txt",
+      "doc_date": "2026-10-15",
+      "source_type": "Internal note"
+    }
+  },
+  {
+    "date": "2026-10-15",
+    "quote": "Impact: identity verification integration started five weeks later than the plan in the kickoff document. This is the main driver for revisiting the launch date.",
+    "title": "Five-week integration delay drives Project Orion launch date review",
+    "people": [
+      "Divya Krishnan"
+    ],
+    "tech": [
+      "VerifyIQ"
+    ],
+    "type": "problem",
+    "summary": "Because VerifyIQ onboarding took 5 weeks, Project Orion's identity verification integration started five weeks later than planned in the kickoff document, which is the main driver for revisiting the launch date.",
+    "project": "Orion",
+    "confidence": 1,
+    "id": "ku_09_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "09_orion_kyc_vendor_notes_2026-10-15",
+      "filename": "09_orion_kyc_vendor_notes_2026-10-15.txt",
+      "doc_date": "2026-10-15",
+      "source_type": "Internal note"
+    }
+  },
+  {
+    "date": "2026-10-15",
+    "people": [
+      "Divya Krishnan"
+    ],
+    "project": "company",
+    "summary": "Divya Krishnan noted that the 5-week vendor onboarding delay on Project Orion reflects the same pattern seen on other projects; Procurement is discussing a checklist, but none is available yet.",
+    "confidence": 1,
+    "title": "Recurring vendor onboarding delays across projects without a checklist",
+    "tech": [],
+    "quote": "Observation: this is the same pattern seen on other projects. Procurement mentioned a checklist is being discussed, but nothing is available yet.",
+    "type": "lesson",
+    "id": "ku_09_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "09_orion_kyc_vendor_notes_2026-10-15",
+      "filename": "09_orion_kyc_vendor_notes_2026-10-15.txt",
+      "doc_date": "2026-10-15",
+      "source_type": "Internal note"
+    }
+  },
+  {
+    "type": "decision",
+    "tech": [
+      "KYC"
+    ],
+    "summary": "Karthik Subramanian announced that the Orion launch date is moving from 2027-03-15 to 2027-05-01 following a review of the KYC vendor delay and the partner document upload feature added in October.",
+    "project": "Orion",
+    "quote": "Launch date moves from 2027-03-15 to 2027-05-01.",
+    "title": "Orion launch date moved to 2027-05-01",
+    "people": [
+      "Karthik Subramanian"
+    ],
+    "confidence": 1,
+    "date": "2026-11-04",
+    "rationale": "Due to the KYC vendor delay and the partner document upload feature added to scope in October.",
+    "id": "ku_10_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "10_orion_email_launch_change_2026-11-04",
+      "filename": "10_orion_email_launch_change_2026-11-04.txt",
+      "doc_date": "2026-11-04",
+      "source_type": "Email"
+    }
+  },
+  {
+    "tech": [
+      "KYC"
+    ],
+    "summary": "The Orion budget is increasing from Rs 20 lakh to Rs 26 lakh. The additional Rs 6 lakh covers two contract engineers for 12 weeks (Rs 3 lakh), a higher KYC licence tier (Rs 2 lakh), and extra security and performance testing (Rs 1 lakh).",
+    "project": "Orion",
+    "type": "decision",
+    "rationale": "The additional Rs 6 lakh covers Rs 3 lakh for two contract engineers for 12 weeks, Rs 2 lakh for a higher KYC licence tier for document verification, and Rs 1 lakh for extra security and performance testing.",
+    "quote": "Budget increases from Rs 20 lakh to Rs 26 lakh.",
+    "confidence": 1,
+    "date": "2026-11-04",
+    "title": "Orion budget increased to Rs 26 lakh",
+    "people": [
+      "Karthik Subramanian"
+    ],
+    "id": "ku_10_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "10_orion_email_launch_change_2026-11-04",
+      "filename": "10_orion_email_launch_change_2026-11-04.txt",
+      "doc_date": "2026-11-04",
+      "source_type": "Email"
+    }
+  },
+  {
+    "people": [
+      "Karthik Subramanian"
+    ],
+    "confidence": 1,
+    "title": "Orion partner beta moved to March 2027",
+    "project": "Orion",
+    "summary": "The Orion partner beta involving 20 partners has been rescheduled to start in March 2027 instead of January 2027.",
+    "quote": "The partner beta with 20 partners will now start in March 2027 instead of January.",
+    "date": "2026-11-04",
+    "type": "update",
+    "id": "ku_10_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "10_orion_email_launch_change_2026-11-04",
+      "filename": "10_orion_email_launch_change_2026-11-04.txt",
+      "doc_date": "2026-11-04",
+      "source_type": "Email"
+    }
+  },
+  {
+    "type": "action_item",
+    "summary": "Karthik Subramanian requested the Finance Team to process the revised Orion budget allocation by 2026-11-15.",
+    "project": "Orion",
+    "quote": "Finance, please process the revised allocation by 2026-11-15.",
+    "date": "2026-11-04",
+    "title": "Finance to process revised Orion allocation by 2026-11-15",
+    "confidence": 1,
+    "people": [
+      "Finance Team",
+      "Karthik Subramanian"
+    ],
+    "id": "ku_10_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "10_orion_email_launch_change_2026-11-04",
+      "filename": "10_orion_email_launch_change_2026-11-04.txt",
+      "doc_date": "2026-11-04",
+      "source_type": "Email"
+    }
+  },
+  {
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "project": "Atlas",
+    "type": "update",
+    "quote": "Atlas is stable and meeting its uptime target of 99.9 percent for the third straight quarter.",
+    "title": "Atlas meets 99.9% uptime target for third straight quarter",
+    "summary": "CTO Sanjay Iyer reported that Atlas is stable and has met its 99.9 percent uptime target for the third consecutive quarter.",
+    "confidence": 1,
+    "date": "2026-10-30",
+    "id": "ku_11_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "11_engineering_all_hands_notes_2026-10-30",
+      "filename": "11_engineering_all_hands_notes_2026-10-30.txt",
+      "doc_date": "2026-10-30",
+      "source_type": "Meeting notes"
+    }
+  },
+  {
+    "project": "company",
+    "date": "2026-10-30",
+    "title": "Q4 engineering priorities announced",
+    "quote": "Q4 priorities: Orion beta readiness, Atlas SSO release, Helios alerts module.",
+    "confidence": 1,
+    "type": "update",
+    "summary": "CTO Sanjay Iyer outlined the Q4 engineering priorities: Orion beta readiness, Atlas SSO release, and the Helios alerts module.",
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "id": "ku_11_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "11_engineering_all_hands_notes_2026-10-30",
+      "filename": "11_engineering_all_hands_notes_2026-10-30.txt",
+      "doc_date": "2026-10-30",
+      "source_type": "Meeting notes"
+    }
+  },
+  {
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "project": "company",
+    "title": "Three new engineering hires joining in November",
+    "quote": "Hiring: two backend engineers and one QA joining in November.",
+    "date": "2026-10-30",
+    "confidence": 1,
+    "summary": "Two backend engineers and one QA engineer are joining Novatech in November 2026, according to CTO Sanjay Iyer's all-hands update.",
+    "type": "update",
+    "id": "ku_11_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "11_engineering_all_hands_notes_2026-10-30",
+      "filename": "11_engineering_all_hands_notes_2026-10-30.txt",
+      "doc_date": "2026-10-30",
+      "source_type": "Meeting notes"
+    }
+  },
+  {
+    "quote": "Helios team recognised for cutting dashboard load time by 80 percent.",
+    "title": "Helios team cuts dashboard load time by 80%",
+    "type": "update",
+    "date": "2026-10-30",
+    "summary": "The Helios team was recognised at the engineering all-hands for reducing dashboard load time by 80 percent.",
+    "project": "Helios",
+    "confidence": 1,
+    "id": "ku_11_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "11_engineering_all_hands_notes_2026-10-30",
+      "filename": "11_engineering_all_hands_notes_2026-10-30.txt",
+      "doc_date": "2026-10-30",
+      "source_type": "Meeting notes"
+    }
+  },
+  {
+    "summary": "The Atlas team shipped the usage-based billing preview on schedule.",
+    "date": "2026-10-30",
+    "type": "update",
+    "confidence": 1,
+    "project": "Atlas",
+    "title": "Atlas team ships usage-based billing preview on time",
+    "quote": "Atlas team shipped usage-based billing preview on time.",
+    "id": "ku_11_05",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "11_engineering_all_hands_notes_2026-10-30",
+      "filename": "11_engineering_all_hands_notes_2026-10-30.txt",
+      "doc_date": "2026-10-30",
+      "source_type": "Meeting notes"
+    }
+  },
+  {
+    "project": "company",
+    "confidence": 1,
+    "quote": "Several people said vendor onboarding is slower than planned on every project. Sanjay asked Procurement and Security to propose a faster process. No owner or date was agreed.",
+    "title": "Vendor onboarding slower than planned across all projects",
+    "date": "2026-10-30",
+    "type": "problem",
+    "summary": "Vendor onboarding is reportedly slower than planned across all projects; Sanjay Iyer asked Procurement and Security to propose a faster process, though no owner or target date was agreed.",
+    "people": [
+      "Sanjay Iyer"
+    ],
+    "id": "ku_11_06",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "11_engineering_all_hands_notes_2026-10-30",
+      "filename": "11_engineering_all_hands_notes_2026-10-30.txt",
+      "doc_date": "2026-10-30",
+      "source_type": "Meeting notes"
+    }
+  },
+  {
+    "title": "Q3 expense claims due by 2026-11-10",
+    "quote": "Reminder: expense claims for Q3 are due by 2026-11-10.",
+    "project": "company",
+    "type": "update",
+    "date": "2026-10-30",
+    "confidence": 1,
+    "summary": "Q3 expense claims are due by 2026-11-10.",
+    "id": "ku_11_07",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "11_engineering_all_hands_notes_2026-10-30",
+      "filename": "11_engineering_all_hands_notes_2026-10-30.txt",
+      "doc_date": "2026-10-30",
+      "source_type": "Meeting notes"
+    }
+  },
+  {
+    "title": "Orion mobile UI design principles",
+    "summary": "Nisha Rao documented the mobile UI design principles for Project Orion: one task per screen, large touch targets with a minimum of 48 px, a progress indicator on every onboarding step, and plain-language error messages.",
+    "date": "2026-09-25",
+    "confidence": 0.95,
+    "project": "Orion",
+    "people": [
+      "Nisha Rao"
+    ],
+    "quote": "Design principles: one task per screen, large touch targets (minimum 48 px), progress indicator on every onboarding step, plain-language error messages.",
+    "type": "decision",
+    "id": "ku_12_01",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "12_orion_ui_design_notes_2026-09-25",
+      "filename": "12_orion_ui_design_notes_2026-09-25.txt",
+      "doc_date": "2026-09-25",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "project": "Orion",
+    "type": "decision",
+    "quote": "Flow: Register > Verify phone > Upload company documents > Identity verification > Review agreement > Sign > Welcome.",
+    "summary": "The Project Orion mobile onboarding flow defined by Nisha Rao consists of seven steps: Register, Verify phone, Upload company documents, Identity verification, Review agreement, Sign, and Welcome.",
+    "date": "2026-09-25",
+    "people": [
+      "Nisha Rao"
+    ],
+    "confidence": 0.95,
+    "title": "Orion mobile onboarding flow defined",
+    "id": "ku_12_02",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "12_orion_ui_design_notes_2026-09-25",
+      "filename": "12_orion_ui_design_notes_2026-09-25.txt",
+      "doc_date": "2026-09-25",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "project": "Orion",
+    "title": "Orion mobile UI accessibility requirements",
+    "type": "decision",
+    "summary": "Project Orion's mobile UI accessibility requirements, documented by Nisha Rao, include supporting system font scaling, maintaining a minimum contrast ratio of 4.5:1, and providing screen reader labels on all form fields.",
+    "date": "2026-09-25",
+    "confidence": 0.95,
+    "people": [
+      "Nisha Rao"
+    ],
+    "quote": "Accessibility: support system font scaling, minimum contrast 4.5:1, screen reader labels on all form fields.",
+    "id": "ku_12_03",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "12_orion_ui_design_notes_2026-09-25",
+      "filename": "12_orion_ui_design_notes_2026-09-25.txt",
+      "doc_date": "2026-09-25",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "confidence": 0.95,
+    "quote": "Open items: choose a document scanner SDK; decide whether to support Hindi and Tamil at launch.",
+    "summary": "Open items for Project Orion's mobile UI include choosing a document scanner SDK and deciding whether to support Hindi and Tamil at launch.",
+    "date": "2026-09-25",
+    "project": "Orion",
+    "type": "action_item",
+    "title": "Orion mobile UI open items",
+    "people": [
+      "Nisha Rao"
+    ],
+    "id": "ku_12_04",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "12_orion_ui_design_notes_2026-09-25",
+      "filename": "12_orion_ui_design_notes_2026-09-25.txt",
+      "doc_date": "2026-09-25",
+      "source_type": "Design document"
+    }
+  },
+  {
+    "project": "Orion",
+    "quote": "Usability test with 5 partners planned for November.",
+    "date": "2026-09-25",
+    "summary": "A usability test for Project Orion's mobile UI with 5 partners is planned for November 2026.",
+    "type": "event",
+    "people": [
+      "Nisha Rao"
+    ],
+    "confidence": 0.95,
+    "title": "Orion usability test planned for November",
+    "id": "ku_12_05",
+    "quote_verified": true,
+    "source": {
+      "doc_id": "12_orion_ui_design_notes_2026-09-25",
+      "filename": "12_orion_ui_design_notes_2026-09-25.txt",
+      "doc_date": "2026-09-25",
+      "source_type": "Design document"
+    }
+  }
+]

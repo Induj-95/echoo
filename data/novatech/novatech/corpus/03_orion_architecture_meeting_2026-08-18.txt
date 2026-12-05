@@ -1,0 +1,24 @@
+NOVATECH | PROJECT ORION | ARCHITECTURE MEETING TRANSCRIPT (EXCERPT)
+Date: 2026-08-18
+Attendees: Karthik Subramanian (Eng Manager), Meera Nair (Backend Lead), Arjun Patel (DevOps), Priya Raman (Atlas Tech Lead, guest), Divya Krishnan (PM)
+Source type: Meeting transcript
+
+Karthik: Main topic today is the primary datastore for Orion. Options on the table are Postgres, MongoDB and DynamoDB. Meera, you did the comparison.
+
+Meera: Orion data is highly relational. Partners have contracts, documents, verification steps, and agreement versions, and we need transactional guarantees for the onboarding state machine. A half-completed verification must never leave a partner in an inconsistent state. Postgres gives us that natively.
+
+Arjun: On operations, we already run managed Postgres for Atlas, so backups, monitoring and runbooks exist. Adding MongoDB means a second operational stack for a team of six.
+
+Divya: The schema will change a lot early on. Doesn't MongoDB handle that better?
+
+Meera: Initially yes, but migrations in Postgres are manageable with JSONB columns for the truly flexible fields. We looked at the cost of losing joins and constraints and it outweighs the schema flexibility.
+
+Priya: Atlas has run on Postgres for two years without data integrity problems. I would just be careful about connection management as traffic grows.
+
+Karthik: DynamoDB?
+
+Arjun: Vendor lock-in, harder ad hoc reporting for the business team, and costs are hard to predict with the partner document access patterns. I would not recommend it.
+
+DECISION: Orion will use managed Postgres 15 as the primary datastore. MongoDB was rejected because of weaker transactional guarantees for the onboarding workflow, the added operational burden, and loss of relational integrity. DynamoDB was rejected because of lock-in, reporting difficulty and unpredictable cost. JSONB columns will cover flexible fields.
+Decision owner: Meera Nair. Infrastructure owner: Arjun Patel. Approved by: Karthik Subramanian.
+ACTION: Meera to publish the schema draft by 2026-09-05. Arjun to provision the staging database by 2026-09-12.

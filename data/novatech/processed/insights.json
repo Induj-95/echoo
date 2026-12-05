@@ -1,0 +1,59 @@
+{
+  "recurring": [
+    {
+      "label": "Vendor onboarding delays due to security questionnaires and legal reviews",
+      "why": "Multiple projects experienced onboarding delays with third-party vendors because security questionnaires and legal reviews were not handled efficiently in parallel with commercial negotiations.",
+      "projects": [
+        "Atlas",
+        "Helios",
+        "Orion"
+      ],
+      "unit_ids": [
+        "ku_01_06",
+        "ku_04_01",
+        "ku_04_02",
+        "ku_04_03",
+        "ku_08_03",
+        "ku_09_01",
+        "ku_09_03",
+        "ku_09_04",
+        "ku_11_06"
+      ]
+    }
+  ],
+  "overdue": [
+    {
+      "id": "ku_01_07",
+      "why": "There are no later updates indicating that a storage decision for the Atlas audit log export has been made."
+    },
+    {
+      "id": "ku_03_02",
+      "why": "No later unit mentions that Meera Nair published the database schema draft."
+    },
+    {
+      "id": "ku_03_03",
+      "why": "No later unit mentions that Arjun Patel provisioned the staging database."
+    },
+    {
+      "id": "ku_08_07",
+      "why": "No later unit mentions the creation of the standard vendor onboarding checklist and security questionnaire."
+    },
+    {
+      "id": "ku_08_08",
+      "why": "No later unit mentions that release notes were added to the definition of done."
+    },
+    {
+      "id": "ku_08_09",
+      "why": "No later unit mentions that named module owners were designated for Helios."
+    },
+    {
+      "id": "ku_10_04",
+      "why": "No later unit confirms the Finance Team processed the revised Orion budget allocation by the deadline."
+    },
+    {
+      "id": "ku_12_04",
+      "why": "No later unit reports a resolution for choosing a document scanner SDK or deciding on regional languages for the mobile UI."
+    }
+  ],
+  "built": "2026-12-05T22:06:47"
+}

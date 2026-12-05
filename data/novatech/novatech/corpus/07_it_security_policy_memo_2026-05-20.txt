@@ -1,0 +1,11 @@
+NOVATECH | IT SECURITY MEMO | SECURITY POLICY CHANGES
+Date: 2026-05-20
+Author: Sanjay Iyer (CTO) with the Security team
+Source type: Policy memo
+
+1. MFA is mandatory for all production and source-code systems from 2026-06-15.
+2. Passwords for shared service accounts must be rotated every 90 days and stored in the company secrets manager only.
+3. THIRD-PARTY VENDORS: No vendor may receive NovaTech or customer data, or sandbox credentials tied to real accounts, until the Security team has reviewed a completed vendor security questionnaire and legal has approved a data processing agreement. Security review typically takes 5 to 7 working days after submission.
+4. Laptops must use full-disk encryption. Lost devices must be reported within 4 hours.
+5. Production database access requires a ticket and manager approval, and is logged.
+Exceptions require written approval from the CTO.

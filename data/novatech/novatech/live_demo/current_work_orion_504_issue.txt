@@ -1,0 +1,15 @@
+ORION-214: Random 504 errors under load on staging
+
+Reporter: Meera Nair    Priority: High    Date: 2026-12-02
+Environment: staging, 4 application instances, managed Postgres 15, load balancer in front
+
+Description:
+During the k6 load test with 300 concurrent users, about 10 percent of requests to /partners/onboard and /partners/documents fail with 504 gateway timeout. Failures come in bursts every 15 to 20 minutes and then recover on their own.
+
+What we know:
+- Application CPU is around 30 percent and database CPU around 25 percent, so we are not out of compute.
+- Application logs show requests waiting, with no errors thrown before the timeout.
+- Increasing the load balancer timeout from 30 to 60 seconds did not help.
+- Slow query log shows nothing unusual.
+
+Suspects so far: load balancer configuration, network, a bug in the onboarding workflow. Not sure where to look next.

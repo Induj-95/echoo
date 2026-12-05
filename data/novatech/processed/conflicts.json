@@ -1,0 +1,233 @@
+[
+  {
+    "old_id": "ku_04_01",
+    "new_id": "ku_01_06",
+    "relation": "same",
+    "reason": "Both state that PayNest onboarding for Project Atlas took 3 weeks instead of the planned 1 week.",
+    "detected_at": "2026-12-05T18:45:02"
+  },
+  {
+    "old_id": "ku_04_02",
+    "new_id": "ku_01_06",
+    "relation": "extends",
+    "reason": "New gives the overall 3-week vs 1-week onboarding duration while old details the 6-day security questionnaire delay, both remaining valid.",
+    "detected_at": "2026-12-05T18:45:02"
+  },
+  {
+    "old_id": "ku_04_03",
+    "new_id": "ku_01_06",
+    "relation": "extends",
+    "reason": "New gives the overall 3-week vs 1-week onboarding duration while old details the 8-working-day DPA legal review, both remaining valid.",
+    "detected_at": "2026-12-05T18:45:02"
+  },
+  {
+    "old_id": "ku_01_06",
+    "new_id": "ku_04_01",
+    "relation": "extends",
+    "reason": "New adds the impact of the 3-week vs 1-week onboarding delay on integration testing and the March sprint, while old remains valid.",
+    "detected_at": "2026-12-05T18:45:02"
+  },
+  {
+    "old_id": "ku_01_06",
+    "new_id": "ku_04_02",
+    "relation": "extends",
+    "reason": "New adds detail about the 6-working-day security questionnaire delay during the 3-week onboarding, while old remains valid.",
+    "detected_at": "2026-12-05T18:45:02"
+  },
+  {
+    "old_id": "ku_01_06",
+    "new_id": "ku_04_03",
+    "relation": "extends",
+    "reason": "New adds detail about the 8-working-day DPA legal review during the 3-week onboarding, while old remains valid.",
+    "detected_at": "2026-12-05T18:45:02"
+  },
+  {
+    "old_id": "ku_01_06",
+    "new_id": "ku_04_04",
+    "relation": "extends",
+    "reason": "The new unit adds a follow-up suggestion for a standard vendor onboarding checklist following the PayNest onboarding delay described in the old unit.",
+    "detected_at": "2026-12-05T18:45:15"
+  },
+  {
+    "old_id": "ku_02_05",
+    "new_id": "ku_03_01",
+    "relation": "updates",
+    "reason": "ku_03_01 resolves the open question in ku_02_05 by selecting managed Postgres 15 as Project Orion's primary datastore.",
+    "detected_at": "2026-12-05T18:45:48"
+  },
+  {
+    "old_id": "ku_02_03",
+    "new_id": "ku_03_02",
+    "relation": "extends",
+    "reason": "ku_03_02 adds a schema draft deadline of 2026-09-05 to Project Orion's schedule alongside the milestones in ku_02_03.",
+    "detected_at": "2026-12-05T18:45:48"
+  },
+  {
+    "old_id": "ku_02_03",
+    "new_id": "ku_03_03",
+    "relation": "extends",
+    "reason": "ku_03_03 adds a staging database provisioning deadline of 2026-09-12 to Project Orion's schedule alongside the milestones in ku_02_03.",
+    "detected_at": "2026-12-05T18:45:48"
+  },
+  {
+    "old_id": "ku_05_04",
+    "new_id": "ku_08_02",
+    "relation": "same",
+    "reason": "Both ku_08_02 and ku_05_04 state that the Helios cache fix brought dashboard load times under 1.5 seconds.",
+    "detected_at": "2026-12-05T18:46:11"
+  },
+  {
+    "old_id": "ku_04_04",
+    "new_id": "ku_08_07",
+    "relation": "extends",
+    "reason": "ku_08_07 extends ku_04_04's suggestion for a standard vendor onboarding checklist and pre-filled security questionnaire by assigning Ananya Das with a 2026-10-01 due date and not-started status.",
+    "detected_at": "2026-12-05T18:46:11"
+  },
+  {
+    "old_id": "ku_02_01",
+    "new_id": "ku_12_02",
+    "relation": "extends",
+    "reason": "ku_12_02 extends ku_02_01 by defining the specific seven-step mobile onboarding flow for Project Orion's partner onboarding platform.",
+    "detected_at": "2026-12-05T18:47:54"
+  },
+  {
+    "old_id": "ku_02_03",
+    "new_id": "ku_12_05",
+    "relation": "extends",
+    "reason": "ku_12_05 extends Project Orion's milestone schedule in ku_02_03 by adding a planned usability test with 5 partners in November 2026.",
+    "detected_at": "2026-12-05T18:47:54"
+  },
+  {
+    "old_id": "ku_04_04",
+    "new_id": "ku_01_06",
+    "relation": "extends",
+    "reason": "ku_01_06 describes the problem while ku_04_04 provides the resulting action item or suggestion.",
+    "detected_at": "2026-12-05T22:00:26"
+  },
+  {
+    "old_id": "ku_04_03",
+    "new_id": "ku_07_03",
+    "relation": "extends",
+    "reason": "ku_07_03 extends ku_04_03 by providing the general third-party vendor security policy rather than just the specific PayNest DPA review instance.",
+    "detected_at": "2026-12-05T22:00:53"
+  },
+  {
+    "old_id": "ku_02_05",
+    "new_id": "ku_03_02",
+    "relation": "extends",
+    "reason": "ku_03_02 extends ku_02_05 by specifying that Meera Nair will publish the Orion database schema draft by 2026-09-05.",
+    "detected_at": "2026-12-05T22:01:29"
+  },
+  {
+    "old_id": "ku_02_05",
+    "new_id": "ku_03_03",
+    "relation": "extends",
+    "reason": "ku_03_03 extends ku_02_05 by specifying that Arjun Patel will provision the Orion staging database by 2026-09-12.",
+    "detected_at": "2026-12-05T22:01:29"
+  },
+  {
+    "old_id": "ku_02_01",
+    "new_id": "ku_12_01",
+    "relation": "extends",
+    "reason": "ku_12_01 extends ku_02_01 by detailing specific mobile UI design principles for the platform.",
+    "detected_at": "2026-12-05T22:01:54"
+  },
+  {
+    "old_id": "ku_02_01",
+    "new_id": "ku_12_03",
+    "relation": "extends",
+    "reason": "ku_12_03 extends ku_02_01 by adding specific accessibility requirements for the mobile UI.",
+    "detected_at": "2026-12-05T22:01:54"
+  },
+  {
+    "old_id": "ku_02_03",
+    "new_id": "ku_09_02",
+    "relation": "extends",
+    "reason": "ku_09_02 provides details on the actual VerifyIQ onboarding milestones, updating or extending the planned schedule in ku_02_03.",
+    "detected_at": "2026-12-05T22:02:07"
+  },
+  {
+    "old_id": "ku_02_02",
+    "new_id": "ku_09_03",
+    "relation": "updates",
+    "reason": "ku_09_03 updates the launch date review status for Project Orion mentioned in ku_02_02 due to vendor delays.",
+    "detected_at": "2026-12-05T22:02:07"
+  },
+  {
+    "old_id": "ku_04_04",
+    "new_id": "ku_09_04",
+    "relation": "extends",
+    "reason": "ku_09_04 discusses the recurring vendor delays and lack of a checklist, extending the context of ku_04_04 regarding the standard vendor checklist.",
+    "detected_at": "2026-12-05T22:02:07"
+  },
+  {
+    "old_id": "ku_05_04",
+    "new_id": "ku_11_04",
+    "relation": "extends",
+    "reason": "ku_11_04 states Helios reduced load time by 80%, while ku_05_04 states it dropped under 1.5s.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_08_02",
+    "new_id": "ku_11_04",
+    "relation": "extends",
+    "reason": "ku_11_04 extends ku_08_02 by reporting an 80% reduction in load time.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_01_01",
+    "new_id": "ku_11_05",
+    "relation": "extends",
+    "reason": "ku_11_05 notes the usage-based billing preview shipped on time, extending ku_01_01 which first mentioned it.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_09_04",
+    "new_id": "ku_11_06",
+    "relation": "extends",
+    "reason": "ku_11_06 extends ku_09_04 by noting vendor onboarding delays are occurring across all projects.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_02_03",
+    "new_id": "ku_10_01",
+    "relation": "updates",
+    "reason": "ku_10_01 updates the Orion launch date from 2027-03-15 to 2027-05-01.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_02_02",
+    "new_id": "ku_10_01",
+    "relation": "updates",
+    "reason": "ku_10_01 updates the Orion launch date from 2027-03-15 to 2027-05-01.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_02_04",
+    "new_id": "ku_10_02",
+    "relation": "updates",
+    "reason": "ku_10_02 updates the Orion budget from Rs 20 lakh to Rs 26 lakh.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_02_02",
+    "new_id": "ku_10_02",
+    "relation": "updates",
+    "reason": "ku_10_02 updates the Orion budget from Rs 20 lakh to Rs 26 lakh.",
+    "detected_at": "2026-12-05T22:02:21"
+  },
+  {
+    "old_id": "ku_02_03",
+    "new_id": "ku_10_03",
+    "relation": "updates",
+    "reason": "ku_10_03 updates the Orion partner beta start date from January 2027 to March 2027 mentioned in ku_02_03.",
+    "detected_at": "2026-12-05T22:02:32"
+  },
+  {
+    "old_id": "ku_02_02",
+    "new_id": "ku_10_04",
+    "relation": "extends",
+    "reason": "ku_10_04 extends ku_02_02 by adding information about a revised Orion budget allocation request.",
+    "detected_at": "2026-12-05T22:02:32"
+  }
+]

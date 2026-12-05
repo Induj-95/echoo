@@ -1,0 +1,18 @@
+NOVATECH | ENGINEERING ALL-HANDS | NOTES
+Date: 2026-10-30
+Note taker: Divya Krishnan
+Source type: Meeting notes
+
+CTO UPDATE (Sanjay Iyer)
+- Atlas is stable and meeting its uptime target of 99.9 percent for the third straight quarter.
+- Q4 priorities: Orion beta readiness, Atlas SSO release, Helios alerts module.
+- Hiring: two backend engineers and one QA joining in November.
+
+TEAM HIGHLIGHTS
+- Helios team recognised for cutting dashboard load time by 80 percent.
+- Atlas team shipped usage-based billing preview on time.
+
+OPEN DISCUSSION
+- Several people said vendor onboarding is slower than planned on every project. Sanjay asked Procurement and Security to propose a faster process. No owner or date was agreed.
+- Request from the floor: a shared place for incident write-ups so teams stop rediscovering the same issues. Sanjay said "worth thinking about" but no action recorded.
+- Reminder: expense claims for Q3 are due by 2026-11-10.
