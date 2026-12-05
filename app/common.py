@@ -90,8 +90,15 @@ def unit_full(u):
     return "\n".join(parts)
 
 
+class AIError(RuntimeError):
+    """The AI could not be reached or returned nothing usable (quota, rate limit, model error)."""
+
+
 def call(role, system, tool, user_text, max_tokens=4000):
-    """Ask the AI (via llm.py), then pause a little so free tiers don't rate-limit us."""
+    """Ask the AI (via llm.py). Raises AIError on failure instead of pretending nothing was found."""
     out = llm.call_tool(role, system, tool, user_text, max_tokens=max_tokens)
+    if out is None:
+        raise AIError("The AI did not return a usable reply (rate limit, quota or model error). "
+                      "Details are printed in the black window. Wait a few minutes or use a fresh key, then try again.")
     time.sleep(float(os.getenv("ECHO_DELAY", "0" if llm.PROVIDER == "anthropic" else "3")))
-    return out or {}
+    return out

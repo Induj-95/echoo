@@ -48,6 +48,7 @@ def ask(question, history=None, top=8):
     if not units:
         return miss
     q = question
+    history = [h for h in (history or []) if h.get("answer") and h["answer"] != NOT_FOUND]
     if history:
         convo = "\n".join(f"Q: {h['question']}\nA: {h['answer'][:300]}" for h in history[-3:])
         q = call("fast", REWRITE_SYS, REWRITE_TOOL,

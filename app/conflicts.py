@@ -84,8 +84,11 @@ def scan_all(batch=8):
     ordered = sorted([u for u in units if u.get("quote_verified")], key=lambda u: (u.get("date") or "", u["id"]))
     links = []
     for i in range(0, len(ordered), batch):
-        links += detect(ordered[i:i + batch], units)
-        print(f"   compared {min(i + batch, len(ordered))}/{len(ordered)} units")
+        try:
+            links += detect(ordered[i:i + batch], units)
+            print(f"   compared {min(i + batch, len(ordered))}/{len(ordered)} units")
+        except Exception as e:  # keep going; report the batch that failed
+            print(f"   BATCH {i // batch + 1} FAILED (rerun later): {str(e)[:120]}")
     save_units(units)
     store_links(links)
     return links
