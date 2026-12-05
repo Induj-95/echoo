@@ -2,3 +2,5 @@ streamlit
 openai
 anthropic
 pandas
+pypdf
+python-docx
